@@ -207,10 +207,25 @@ function planZip(entries) {
 export function createZipStream(entries, getObject) {
   const plan = planZip(entries);
 
+  // 预取包装：提前发出的读取即使失败也不产生 unhandled rejection，
+  // 等轮到它时再把错误抛出来
+  const settle = (p) =>
+    Promise.resolve(p).then(
+      (value) => ({ value }),
+      (error) => ({ error })
+    );
+
   async function* generate() {
-    for (const item of plan.items) {
+    // 边吐当前照片边预取下一张的流，R2 读取延迟和传输重叠，
+    // 导出总时长不再是每张延迟的简单相加。最多同时开两个对象流。
+    let next = plan.items.length ? settle(getObject(plan.items[0].entry)) : null;
+    for (let idx = 0; idx < plan.items.length; idx++) {
+      const item = plan.items[idx];
       yield item.header;
-      const got = await getObject(item.entry);
+      const settled = await next;
+      next = idx + 1 < plan.items.length ? settle(getObject(plan.items[idx + 1].entry)) : null;
+      if (settled.error) throw settled.error;
+      const got = settled.value;
       if (!got) throw new Error(`读取失败：${item.entry.name}`);
 
       if (got.bytes) {
