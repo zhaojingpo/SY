@@ -73,11 +73,15 @@ wrangler secret put ALBUM_PASSCODE
 
 ## 相册
 
-- 存储：Cloudflare R2，桶名 `photo`。
-- 上传需口令（`X-Album-Passcode` 请求头，服务端用环境变量校验）。
-- 浏览器端计算 CRC32 存入 R2 元数据，适配 Workers Free 的 CPU 限制。
-- `/api/export` 从 R2 流式读取生成 ZIP，不把全部照片载入内存。
-- `/api/export?verify=1` 忽略旧校验值、重算 CRC 并回写。
+- 存储：Cloudflare R2，桶名 `photo`，原图在 `photos/` 前缀、缩略图在 `thumbs/` 前缀。
+- 上传、删除、批量导出都需口令（`X-Album-Passcode` 请求头，服务端用环境变量校验）。
+- 浏览器端把大图压到最长边 1600（优先 WebP）、另生成 480px 缩略图，网格只下缩略图；
+  同时计算 CRC32 存入 R2 元数据，适配 Workers Free 的 CPU 限制。
+- 照片列表接口有 20 秒边缘缓存，照片本身走 Cache API + 一年 immutable 缓存，
+  轮询和重复看图基本不打 R2。
+- `/api/export` 从 R2 流式读取生成 ZIP（预取下一张），不把全部照片载入内存；
+  单次最多 900 张（Workers 免费版子请求上限）。
+- `/api/export?verify=1` 忽略旧校验值、重算 CRC 并回写（同样需口令）。
 
 ## 注意事项
 

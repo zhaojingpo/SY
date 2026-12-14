@@ -28,6 +28,11 @@ const CORS = {
 
 // —— 照片直播 ——
 const PHOTO_PREFIX = 'photos/';
+const THUMB_PREFIX = 'thumbs/';
+// 照片列表的边缘缓存：轮询的人再多，R2 list 也只在缓存过期时打一次。
+// 缓存按机房存放、失效不全局，所以 TTL 取短一点，上传后最多晚 20 秒可见。
+const LIST_CACHE_KEY = 'https://album-cache.invalid/api/photos';
+const LIST_CACHE_TTL = 20; // 秒
 const MAX_UPLOAD = 10 * 1024 * 1024; // 单张 10MB
 const ALLOWED_TYPES = new Set([
   'image/jpeg',
@@ -96,6 +101,10 @@ async function listPhotos(env) {
         caption: o.customMetadata?.caption || '',
         uploader: o.customMetadata?.uploader || '',
         original: o.customMetadata?.original || '',
+        width: Number(o.customMetadata?.width) || null,
+        height: Number(o.customMetadata?.height) || null,
+        // 上传时一并生成的缩略图；老照片没有，网格就回落到原图
+        thumbUrl: o.customMetadata?.thumb ? '/thumb/' + encodeURIComponent(name) : null,
         // 上传端算好存入；导出打包时直接取用，省下实时算 CRC 的 CPU
         crc32: o.customMetadata?.crc32 ? Number(o.customMetadata.crc32) : null,
       });
@@ -108,15 +117,81 @@ async function listPhotos(env) {
   return out;
 }
 
-async function handlePhotoList(env) {
+async function invalidateListCache() {
   try {
-    return json({ photos: await listPhotos(env) });
+    await caches.default.delete(new Request(LIST_CACHE_KEY));
+  } catch {
+    /* 缓存不可用时忽略，TTL 到期自然刷新 */
+  }
+}
+
+async function handlePhotoList(request, env, ctx) {
+  const cacheKey = new Request(LIST_CACHE_KEY);
+  try {
+    const hit = await caches.default.match(cacheKey);
+    if (hit) return hit;
+  } catch {
+    /* 缓存不可用就直接读 R2 */
+  }
+  try {
+    const photos = await listPhotos(env);
+    // 列表接口只给前端需要的字段；crc32 / 原始文件名只在服务端导出时用
+    const publicPhotos = photos.map((p) => ({
+      name: p.name,
+      url: p.url,
+      thumbUrl: p.thumbUrl,
+      uploadedAt: p.uploadedAt,
+      size: p.size,
+      caption: p.caption,
+      uploader: p.uploader,
+      width: p.width,
+      height: p.height,
+    }));
+    const resp = json(
+      { photos: publicPhotos },
+      200,
+      { 'Cache-Control': `public, max-age=${LIST_CACHE_TTL}` }
+    );
+    if (ctx) ctx.waitUntil(caches.default.put(cacheKey, resp.clone()).catch(() => {}));
+    return resp;
   } catch (e) {
     return json({ error: '读取照片列表失败', detail: String(e?.message || e) }, 500);
   }
 }
 
-async function handlePhotoUpload(request, env) {
+// 按文件头识别图片类型，不信任客户端自报的 Content-Type
+function sniffImageType(b) {
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  if (b.length >= 6 && String.fromCharCode(...b.slice(0, 4)) === 'GIF8') return 'image/gif';
+  if (
+    b.length >= 12 &&
+    String.fromCharCode(...b.slice(0, 4)) === 'RIFF' &&
+    String.fromCharCode(...b.slice(8, 12)) === 'WEBP'
+  ) {
+    return 'image/webp';
+  }
+  if (b.length >= 12 && String.fromCharCode(...b.slice(4, 8)) === 'ftyp') {
+    const brand = String.fromCharCode(...b.slice(8, 12));
+    if (brand.startsWith('avif') || brand.startsWith('avis')) return 'image/avif';
+    if (['heic', 'heix', 'hevc', 'mif1', 'msf1'].includes(brand)) return 'image/heic';
+    if (brand.startsWith('heif')) return 'image/heif';
+  }
+  return null;
+}
+
+// 流式写入 R2，避免把整张照片读进 Worker 内存；
+// FixedLengthStream 给流一个确定长度，R2 才接受。
+async function putObject(bucket, key, file, contentType, customMetadata) {
+  const options = { httpMetadata: { contentType }, customMetadata };
+  if (typeof FixedLengthStream !== 'undefined' && typeof file.stream === 'function') {
+    await bucket.put(key, file.stream().pipeThrough(new FixedLengthStream(file.size)), options);
+  } else {
+    await bucket.put(key, await file.arrayBuffer(), options);
+  }
+}
+
+async function handlePhotoUpload(request, env, ctx) {
   if (!env.PHOTOS) return json({ error: '未配置存储桶' }, 500);
   if (!authed(request, env)) return json({ error: '口令不正确' }, 401);
 
@@ -140,7 +215,20 @@ async function handlePhotoUpload(request, env) {
     return Number.isSafeInteger(n) && n >= 0 && n <= 0xffffffff ? n : null;
   });
 
+  // 与 file 同序的缩略图与尺寸（前端生成；缺失就只存原图）
+  const thumbs = form.getAll('thumb');
+  const dims = (key) =>
+    form.getAll(key).map((v) => {
+      const n = Number(v);
+      return Number.isInteger(n) && n > 0 && n <= 20000 ? n : null;
+    });
+  const widths = dims('width');
+  const heights = dims('height');
+
   if (!files.length) return json({ error: '没有收到照片' }, 400);
+  if (files.length > 20) return json({ error: '一次最多上传 20 张，请分批上传' }, 400);
+  const totalSize = files.reduce((sum, f) => sum + f.size, 0);
+  if (totalSize > 25 * 1024 * 1024) return json({ error: '单次上传总大小不能超过 25MB' }, 413);
 
   const saved = [];
   const skipped = [];
@@ -149,56 +237,169 @@ async function handlePhotoUpload(request, env) {
   for (let i = 0; i < files.length; i++) {
     const f = files[i];
     const label = f.name || `第 ${i + 1} 张`;
-    if (!ALLOWED_TYPES.has(f.type)) {
-      skipped.push({ name: label, reason: `不支持的格式（${f.type || '未知'}）` });
-      continue;
-    }
     if (f.size > MAX_UPLOAD) {
       skipped.push({ name: label, reason: `超过 10MB（${(f.size / 1048576).toFixed(1)}MB）` });
       continue;
     }
-    const ext = EXT_BY_TYPE[f.type] || 'jpg';
-    const key = `${PHOTO_PREFIX}${base}-${String(i).padStart(3, '0')}-${randomSuffix()}.${ext}`;
+    // 以文件头为准识别类型，客户端自报的 f.type 只作参考
+    const head = new Uint8Array(await f.slice(0, 16).arrayBuffer());
+    const detected = sniffImageType(head);
+    if (!detected || !ALLOWED_TYPES.has(detected)) {
+      skipped.push({ name: label, reason: `不支持的格式（${f.type || '未知'}）` });
+      continue;
+    }
+    const ext = EXT_BY_TYPE[detected] || 'jpg';
+    const name = `${base}-${String(i).padStart(3, '0')}-${randomSuffix()}.${ext}`;
+    const key = PHOTO_PREFIX + name;
     try {
       const meta = { caption, uploader, original: label.slice(0, 120) };
       if (crcs[i] != null) meta.crc32 = String(crcs[i]);
-      await env.PHOTOS.put(key, await f.arrayBuffer(), {
-        httpMetadata: { contentType: f.type },
-        customMetadata: meta,
-      });
-      saved.push(key.slice(PHOTO_PREFIX.length));
+      if (widths[i]) meta.width = String(widths[i]);
+      if (heights[i]) meta.height = String(heights[i]);
+
+      // 先写缩略图，成功了才在原图元数据里标记 thumb，
+      // 免得列表指向一张不存在的缩略图。缩略图失败不阻断原图上传。
+      const thumb = thumbs[i];
+      if (thumb && typeof thumb === 'object' && typeof thumb.arrayBuffer === 'function' && thumb.size <= 2 * 1024 * 1024) {
+        const thumbHead = new Uint8Array(await thumb.slice(0, 16).arrayBuffer());
+        const thumbType = sniffImageType(thumbHead);
+        if (thumbType && ALLOWED_TYPES.has(thumbType)) {
+          try {
+            await putObject(env.PHOTOS, THUMB_PREFIX + name, thumb, thumbType, {});
+            meta.thumb = '1';
+          } catch {
+            /* 缩略图写失败就只存原图，网格回落到原图 */
+          }
+        }
+      }
+
+      await putObject(env.PHOTOS, key, f, detected, meta);
+      saved.push(name);
     } catch (e) {
       skipped.push({ name: label, reason: '写入失败：' + String(e?.message || e) });
     }
   }
 
+  if (saved.length && ctx) ctx.waitUntil(invalidateListCache());
   return json({ ok: true, saved: saved.length, skipped }, saved.length ? 201 : 200);
 }
 
-async function handlePhotoDelete(request, env, name) {
+function mediaCacheKey(route, name) {
+  return new Request(`https://album-cache.invalid${route}${encodeURIComponent(name)}`);
+}
+
+async function handlePhotoDelete(request, env, ctx, name) {
   if (!env.PHOTOS) return json({ error: '未配置存储桶' }, 500);
   if (!authed(request, env)) return json({ error: '口令不正确' }, 401);
   if (!validPhotoName(name)) return json({ error: '照片名不合法' }, 400);
-  await env.PHOTOS.delete(PHOTO_PREFIX + name);
+  await env.PHOTOS.delete([PHOTO_PREFIX + name, THUMB_PREFIX + name]);
+  if (ctx) {
+    ctx.waitUntil(
+      Promise.allSettled([
+        invalidateListCache(),
+        caches.default.delete(mediaCacheKey('/photo/', name)),
+        caches.default.delete(mediaCacheKey('/thumb/', name)),
+      ])
+    );
+  }
   return json({ ok: true });
 }
 
-async function handlePhotoServe(env, name) {
+async function handlePhotoServe(request, env, ctx, name, prefix = PHOTO_PREFIX) {
   if (!env.PHOTOS) return new Response('Not Found', { status: 404 });
   if (!validPhotoName(name)) return new Response('Not Found', { status: 404 });
-  const obj = await env.PHOTOS.get(PHOTO_PREFIX + name);
+  const key = prefix + name;
+  const route = prefix === THUMB_PREFIX ? '/thumb/' : '/photo/';
+
+  // 普通 GET 先查边缘缓存：命中就不打 Worker 逻辑、也不打 R2。
+  // 只写 Cache-Control 头并不会让 Worker 生成的响应进 CDN 缓存，
+  // 必须像 /api/conditions 那样显式 cache.put()。
+  const cacheable =
+    request.method === 'GET' &&
+    !request.headers.has('range') &&
+    !request.headers.has('if-none-match') &&
+    !request.headers.has('if-modified-since');
+  const cacheKey = mediaCacheKey(route, name);
+  if (cacheable) {
+    try {
+      const hit = await caches.default.match(cacheKey);
+      if (hit) return hit;
+    } catch {
+      /* 缓存不可用就直接读 R2 */
+    }
+  }
+
+  const baseHeaders = (obj) => {
+    const headers = new Headers();
+    obj.writeHttpMetadata(headers);
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    headers.set('ETag', obj.httpEtag);
+    headers.set('X-Content-Type-Options', 'nosniff');
+    headers.set('Content-Security-Policy', 'sandbox');
+    headers.set('Content-Disposition', 'inline');
+    headers.set('Accept-Ranges', 'bytes');
+    return headers;
+  };
+
+  if (request.method === 'HEAD') {
+    const obj = await env.PHOTOS.head(key);
+    if (!obj) return new Response('Not Found', { status: 404 });
+    const headers = baseHeaders(obj);
+    headers.set('Content-Length', String(obj.size));
+    return new Response(null, { headers });
+  }
+
+  let obj;
+  try {
+    obj = await env.PHOTOS.get(key, {
+      onlyIf: request.headers,
+      range: request.headers.has('range') ? request.headers : undefined,
+    });
+  } catch (e) {
+    // R2 对无法满足的 Range 抛 10039
+    if (String(e?.message || e).includes('(10039)')) {
+      const head = await env.PHOTOS.head(key);
+      return new Response('Range Not Satisfiable', {
+        status: 416,
+        headers: { 'Content-Range': `bytes */${head ? head.size : 0}` },
+      });
+    }
+    throw e;
+  }
   if (!obj) return new Response('Not Found', { status: 404 });
 
-  const headers = new Headers();
-  obj.writeHttpMetadata(headers);
-  headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-  headers.set('ETag', obj.httpEtag);
-  return new Response(obj.body, { headers });
+  const headers = baseHeaders(obj);
+  if (!obj.body) {
+    // 条件请求未满足：If-None-Match / If-Modified-Since 命中是 304，
+    // If-Match / If-Unmodified-Since 不满足是 412
+    const precondition =
+      request.headers.has('if-match') || request.headers.has('if-unmodified-since');
+    return new Response(null, { status: precondition ? 412 : 304, headers });
+  }
+
+  let status = 200;
+  if (obj.range && request.headers.has('range')) {
+    status = 206;
+    const start = obj.range.offset || 0;
+    const length = obj.range.length != null ? obj.range.length : obj.size - start;
+    headers.set('Content-Range', `bytes ${start}-${start + length - 1}/${obj.size}`);
+    headers.set('Content-Length', String(length));
+  } else {
+    headers.set('Content-Length', String(obj.size));
+  }
+
+  const resp = new Response(obj.body, { status, headers });
+  if (cacheable && status === 200 && ctx) {
+    ctx.waitUntil(caches.default.put(cacheKey, resp.clone()).catch(() => {}));
+  }
+  return resp;
 }
 
 // —— 批量导出 ——
 
-const EXPORT_MAX = 2000; // 单次导出的照片数上限，防止一次拉爆内存与子请求配额
+// 单次导出的照片数上限。每张照片至少一次 R2 get 子请求，
+// Workers 免费版单次调用对内部服务的子请求上限是 1000，留一点余量。
+const EXPORT_MAX = 900;
 
 // 压缩包内的文件名：去掉路径分隔符与控制字符，避免解压时写到目录外
 function safeEntryName(raw) {
@@ -242,6 +443,9 @@ function shanghaiParts(iso) {
 
 async function handleExport(request, env, url) {
   if (!env.PHOTOS) return json({ error: '未配置存储桶' }, 500);
+  // 导出是把全部照片打包带走，必须和上传/删除一样要口令；
+  // ?verify=1 还会逐张重读并回写 R2，更不能公开。
+  if (!authed(request, env)) return json({ error: '口令不正确' }, 401);
 
   const photos = await listPhotos(env);
   if (!photos.length) return json({ error: '还没有照片可以导出' }, 404);
@@ -260,7 +464,10 @@ async function handleExport(request, env, url) {
     const base = safeEntryName(p.original || p.name);
     let name = `${t.stamp}_${base}`;
     let n = 2;
-    while (used.has(name)) name = `${t.stamp}_${n}_${base}`;
+    while (used.has(name)) {
+      name = `${t.stamp}_${n}_${base}`;
+      n += 1;
+    }
     used.add(name);
     return {
       name,
@@ -587,7 +794,7 @@ async function buildConditions(start, end) {
 }
 
 function json(body, status = 200, extra = {}) {
-  return new Response(JSON.stringify(body, null, 2), {
+  return new Response(JSON.stringify(body), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
@@ -670,8 +877,8 @@ export default {
     }
 
     if (url.pathname === '/api/photos') {
-      if (request.method === 'GET') return handlePhotoList(env);
-      if (request.method === 'POST') return handlePhotoUpload(request, env);
+      if (request.method === 'GET') return handlePhotoList(request, env, ctx);
+      if (request.method === 'POST') return handlePhotoUpload(request, env, ctx);
       return json({ error: '不支持的请求方法' }, 405);
     }
 
@@ -687,14 +894,21 @@ export default {
     if (delMatch && request.method === 'DELETE') {
       const name = safeDecode(delMatch[1]);
       if (!name) return json({ error: '照片名不合法' }, 400);
-      return handlePhotoDelete(request, env, name);
+      return handlePhotoDelete(request, env, ctx, name);
     }
 
     const photoMatch = url.pathname.match(/^\/photo\/(.+)$/);
-    if (photoMatch && request.method === 'GET') {
+    if (photoMatch && (request.method === 'GET' || request.method === 'HEAD')) {
       const name = safeDecode(photoMatch[1]);
       if (!name) return new Response('Not Found', { status: 404 });
-      return handlePhotoServe(env, name);
+      return handlePhotoServe(request, env, ctx, name, PHOTO_PREFIX);
+    }
+
+    const thumbMatch = url.pathname.match(/^\/thumb\/(.+)$/);
+    if (thumbMatch && (request.method === 'GET' || request.method === 'HEAD')) {
+      const name = safeDecode(thumbMatch[1]);
+      if (!name) return new Response('Not Found', { status: 404 });
+      return handlePhotoServe(request, env, ctx, name, THUMB_PREFIX);
     }
 
     // —— 自定义域名分发 ——
