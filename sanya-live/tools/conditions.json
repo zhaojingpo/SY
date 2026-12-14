@@ -1,0 +1,562 @@
+{
+  "location": {
+    "name": "三亚港",
+    "lat": 18.2528,
+    "lon": 109.512,
+    "timezone": "Asia/Shanghai"
+  },
+  "range": {
+    "start": "2026-12-26",
+    "end": "2026-12-31"
+  },
+  "updatedAt": "2026-12-14T09:22:56.497Z",
+  "cacheTtlSeconds": 1800,
+  "days": [
+    {
+      "date": "2026-12-26",
+      "weekday": "周六",
+      "weather": {
+        "text": "小毛毛雨",
+        "icon": "🌦️",
+        "tempMax": 27.7,
+        "tempMin": 22,
+        "precipProb": 3,
+        "precipSum": 0.6,
+        "source": "open-meteo"
+      },
+      "wind": {
+        "kmh": 16,
+        "gustKmh": 38.5,
+        "level": 3,
+        "dirDeg": 64,
+        "dirText": "东北风",
+        "source": "open-meteo"
+      },
+      "sea": {
+        "waveMax": 1.2,
+        "waveDir": null,
+        "wavePeriod": null,
+        "swellMax": null,
+        "windWaveMax": null,
+        "waveClass": "轻浪",
+        "source": "eisk"
+      },
+      "tide": {
+        "tides": [
+          {
+            "time": "08:05",
+            "kind": "low",
+            "height": 0.1
+          },
+          {
+            "time": "23:59",
+            "kind": "high",
+            "height": 2
+          }
+        ],
+        "type": "中潮",
+        "status": "活汛",
+        "lunar": "十八",
+        "ganhaiScore": 96,
+        "kindInferred": false,
+        "source": "official",
+        "lows": [
+          {
+            "time": "08:05",
+            "kind": "low",
+            "height": 0.1
+          }
+        ],
+        "highs": [
+          {
+            "time": "23:59",
+            "kind": "high",
+            "height": 2
+          }
+        ],
+        "lowest": {
+          "time": "08:05",
+          "kind": "low",
+          "height": 0.1
+        }
+      },
+      "advice": {
+        "chuhai": {
+          "level": "caution",
+          "label": "谨慎出海",
+          "text": "浪 1.2 m、3 级风，颠簸会明显，订船前跟船家确认是否照常开航。"
+        },
+        "ganhai": {
+          "level": "good",
+          "label": "滩露大",
+          "text": "源站赶海评分 96 分。建议 07:00–08:05 去（干潮 08:05，潮高 0.1 m）。",
+          "window": {
+            "start": "07:00",
+            "end": "08:05"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "周日",
+      "weather": {
+        "text": "多云",
+        "icon": "⛅",
+        "tempMax": 28.2,
+        "tempMin": 22,
+        "precipProb": 2,
+        "precipSum": 0,
+        "source": "open-meteo"
+      },
+      "wind": {
+        "kmh": 16.7,
+        "gustKmh": 42.1,
+        "level": 3,
+        "dirDeg": 65,
+        "dirText": "东北风",
+        "source": "open-meteo"
+      },
+      "sea": {
+        "waveMax": 2.1,
+        "waveDir": null,
+        "wavePeriod": null,
+        "swellMax": null,
+        "windWaveMax": null,
+        "waveClass": "中浪",
+        "source": "eisk"
+      },
+      "tide": {
+        "tides": [
+          {
+            "time": "08:50",
+            "kind": "low",
+            "height": 0.2,
+            "inferred": true
+          }
+        ],
+        "type": "中潮",
+        "status": "活汛",
+        "lunar": "十九",
+        "ganhaiScore": null,
+        "kindInferred": true,
+        "source": "official",
+        "lows": [
+          {
+            "time": "08:50",
+            "kind": "low",
+            "height": 0.2,
+            "inferred": true
+          }
+        ],
+        "highs": [],
+        "lowest": {
+          "time": "08:50",
+          "kind": "low",
+          "height": 0.2,
+          "inferred": true
+        }
+      },
+      "advice": {
+        "chuhai": {
+          "level": "bad",
+          "label": "不建议出海",
+          "text": "浪 2.1 m、3 级风，浪大易晕船，建议改岸钓或换到室内项目。"
+        },
+        "ganhai": {
+          "level": "good",
+          "label": "滩露大",
+          "text": "建议 07:00–08:50 去（干潮 08:50，潮高 0.2 m）。",
+          "window": {
+            "start": "07:00",
+            "end": "08:50"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "周一",
+      "weather": {
+        "text": "晴",
+        "icon": "☀️",
+        "tempMax": 28.7,
+        "tempMin": 21.3,
+        "precipProb": 13,
+        "precipSum": 0,
+        "source": "open-meteo"
+      },
+      "wind": {
+        "kmh": 14.2,
+        "gustKmh": 37.4,
+        "level": 3,
+        "dirDeg": 70,
+        "dirText": "东风",
+        "source": "open-meteo"
+      },
+      "sea": {
+        "waveMax": 2.1,
+        "waveDir": null,
+        "wavePeriod": null,
+        "swellMax": null,
+        "windWaveMax": null,
+        "waveClass": "中浪",
+        "source": "eisk"
+      },
+      "tide": {
+        "tides": [
+          {
+            "time": "01:00",
+            "kind": "high",
+            "height": 1.9
+          },
+          {
+            "time": "09:32",
+            "kind": "low",
+            "height": 0.3
+          }
+        ],
+        "type": "中潮",
+        "status": "活汛",
+        "lunar": "二十",
+        "ganhaiScore": 83,
+        "kindInferred": false,
+        "source": "official",
+        "lows": [
+          {
+            "time": "09:32",
+            "kind": "low",
+            "height": 0.3
+          }
+        ],
+        "highs": [
+          {
+            "time": "01:00",
+            "kind": "high",
+            "height": 1.9
+          }
+        ],
+        "lowest": {
+          "time": "09:32",
+          "kind": "low",
+          "height": 0.3
+        }
+      },
+      "advice": {
+        "chuhai": {
+          "level": "bad",
+          "label": "不建议出海",
+          "text": "浪 2.1 m、3 级风，浪大易晕船，建议改岸钓或换到室内项目。"
+        },
+        "ganhai": {
+          "level": "good",
+          "label": "滩露大",
+          "text": "源站赶海评分 83 分。建议 07:32–09:32 去（干潮 09:32，潮高 0.3 m）。",
+          "window": {
+            "start": "07:32",
+            "end": "09:32"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "weekday": "周二",
+      "weather": {
+        "text": "阴",
+        "icon": "☁️",
+        "tempMax": 26.7,
+        "tempMin": 21.2,
+        "precipProb": 19,
+        "precipSum": 0,
+        "source": "open-meteo"
+      },
+      "wind": {
+        "kmh": 26.4,
+        "gustKmh": 34.9,
+        "level": 4,
+        "dirDeg": 58,
+        "dirText": "东北风",
+        "source": "open-meteo"
+      },
+      "sea": {
+        "waveMax": null,
+        "waveDir": null,
+        "wavePeriod": null,
+        "swellMax": null,
+        "windWaveMax": null,
+        "waveClass": null,
+        "source": "none"
+      },
+      "tide": {
+        "tides": [
+          {
+            "time": "01:11",
+            "kind": "high",
+            "height": 1.7
+          },
+          {
+            "time": "10:06",
+            "kind": "low",
+            "height": 0.4
+          }
+        ],
+        "type": null,
+        "status": null,
+        "lunar": null,
+        "ganhaiScore": null,
+        "kindInferred": false,
+        "source": "estimate",
+        "lows": [
+          {
+            "time": "10:06",
+            "kind": "low",
+            "height": 0.4
+          }
+        ],
+        "highs": [
+          {
+            "time": "01:11",
+            "kind": "high",
+            "height": 1.7
+          }
+        ],
+        "lowest": {
+          "time": "10:06",
+          "kind": "low",
+          "height": 0.4
+        }
+      },
+      "advice": {
+        "chuhai": {
+          "level": "unknown",
+          "label": "数据不全",
+          "text": "目前只知4 级风，浪高或风力预报还没出，无法判断能否出海，出发前请再查一次。"
+        },
+        "ganhai": {
+          "level": "good",
+          "label": "滩露较好",
+          "text": "建议 08:06–10:06 去（干潮 10:06，潮高 0.4 m）。",
+          "window": {
+            "start": "08:06",
+            "end": "10:06"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": "周三",
+      "weather": {
+        "text": null,
+        "icon": null,
+        "tempMax": null,
+        "tempMin": null,
+        "precipProb": null,
+        "precipSum": null,
+        "source": "none"
+      },
+      "wind": {
+        "kmh": null,
+        "gustKmh": null,
+        "level": null,
+        "dirDeg": null,
+        "dirText": null,
+        "source": "none"
+      },
+      "sea": {
+        "waveMax": null,
+        "waveDir": null,
+        "wavePeriod": null,
+        "swellMax": null,
+        "windWaveMax": null,
+        "waveClass": null,
+        "source": "none"
+      },
+      "tide": {
+        "tides": [
+          {
+            "time": "02:01",
+            "kind": "high",
+            "height": 1.5
+          },
+          {
+            "time": "10:40",
+            "kind": "low",
+            "height": 0.5
+          }
+        ],
+        "type": null,
+        "status": null,
+        "lunar": null,
+        "ganhaiScore": null,
+        "kindInferred": false,
+        "source": "estimate",
+        "lows": [
+          {
+            "time": "10:40",
+            "kind": "low",
+            "height": 0.5
+          }
+        ],
+        "highs": [
+          {
+            "time": "02:01",
+            "kind": "high",
+            "height": 1.5
+          }
+        ],
+        "lowest": {
+          "time": "10:40",
+          "kind": "low",
+          "height": 0.5
+        }
+      },
+      "advice": {
+        "chuhai": {
+          "level": "unknown",
+          "label": "数据不全",
+          "text": "浪高或风力预报还没出，无法判断能否出海，出发前请再查一次。"
+        },
+        "ganhai": {
+          "level": "good",
+          "label": "滩露较好",
+          "text": "建议 08:40–10:40 去（干潮 10:40，潮高 0.5 m）。",
+          "window": {
+            "start": "08:40",
+            "end": "10:40"
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "weekday": "周四",
+      "weather": {
+        "text": null,
+        "icon": null,
+        "tempMax": null,
+        "tempMin": null,
+        "precipProb": null,
+        "precipSum": null,
+        "source": "none"
+      },
+      "wind": {
+        "kmh": null,
+        "gustKmh": null,
+        "level": null,
+        "dirDeg": null,
+        "dirText": null,
+        "source": "none"
+      },
+      "sea": {
+        "waveMax": null,
+        "waveDir": null,
+        "wavePeriod": null,
+        "swellMax": null,
+        "windWaveMax": null,
+        "waveClass": null,
+        "source": "none"
+      },
+      "tide": {
+        "tides": [
+          {
+            "time": "03:00",
+            "kind": "high",
+            "height": 1.3
+          },
+          {
+            "time": "11:05",
+            "kind": "low",
+            "height": 0.7
+          },
+          {
+            "time": "18:31",
+            "kind": "high",
+            "height": 1.2
+          },
+          {
+            "time": "23:28",
+            "kind": "low",
+            "height": 1
+          }
+        ],
+        "type": null,
+        "status": null,
+        "lunar": null,
+        "ganhaiScore": null,
+        "kindInferred": false,
+        "source": "estimate",
+        "lows": [
+          {
+            "time": "11:05",
+            "kind": "low",
+            "height": 0.7
+          },
+          {
+            "time": "23:28",
+            "kind": "low",
+            "height": 1
+          }
+        ],
+        "highs": [
+          {
+            "time": "03:00",
+            "kind": "high",
+            "height": 1.3
+          },
+          {
+            "time": "18:31",
+            "kind": "high",
+            "height": 1.2
+          }
+        ],
+        "lowest": {
+          "time": "11:05",
+          "kind": "low",
+          "height": 0.7
+        }
+      },
+      "advice": {
+        "chuhai": {
+          "level": "unknown",
+          "label": "数据不全",
+          "text": "浪高或风力预报还没出，无法判断能否出海，出发前请再查一次。"
+        },
+        "ganhai": {
+          "level": "caution",
+          "label": "滩露一般",
+          "text": "建议 09:05–11:05 去（干潮 11:05，潮高 0.7 m）。",
+          "window": {
+            "start": "09:05",
+            "end": "11:05"
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "潮汐源只提供未来 14 天，2026-12-29、2026-12-30、2026-12-31 尚未发布官方潮汐，暂用谐波模型推算（与源站重叠日对比：干潮时刻差约 5 分钟、潮高一致）。官方数据一经发布会自动替换，出发前 3 天请复核。",
+    "2026-12-27 源站缺少「满潮/干潮」标签，时刻与潮高为官方值，类型按相邻极值交替规律补出。",
+    "2026-12-29、2026-12-30、2026-12-31 浪高预报尚未发布（海洋模式预报期较短，目前只覆盖到约 9 天后），出海判断暂不可用。",
+    "2026-12-30、2026-12-31 天气预报尚未覆盖到（天气模式约提前 16 天），临近会逐步补齐。"
+  ],
+  "sources": {
+    "weather": {
+      "name": "Open-Meteo Forecast API",
+      "url": "https://open-meteo.com/",
+      "horizon": "16 天"
+    },
+    "sea": {
+      "name": "Open-Meteo Marine API",
+      "url": "https://open-meteo.com/en/docs/marine-weather-api",
+      "horizon": "约 9 天"
+    },
+    "tide": {
+      "name": "eisk.cn 三亚港潮历（潮汐数据来自国家海洋信息中心）",
+      "url": "https://www.eisk.cn/Calendar/1001.html",
+      "horizon": "14 天",
+      "fallback": "谐波拟合推算（tools/fit-tide.mjs）"
+    }
+  }
+}

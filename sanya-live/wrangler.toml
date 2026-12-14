@@ -1,0 +1,29 @@
+name = "sanya-live"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# 自定义域名（2026-12-14 绑定）。custom_domain = true 会由 Cloudflare 自动创建
+# 所需的 DNS 记录与证书，无需手工加 A/CNAME 记录。
+# 三个域名都指向同一个 Worker，由 src/index.js 按 Host 分发到对应页面。
+routes = [
+  { pattern = "sy.19860213.xyz", custom_domain = true },
+  { pattern = "sy-weather.19860213.xyz", custom_domain = true },
+  { pattern = "sy-album.19860213.xyz", custom_domain = true },
+]
+
+# 保留原有的 workers.dev 地址，避免之前分享出去的链接失效。
+workers_dev = true
+
+# 静态资源：public/ 下的行程页面。/api/* 走 Worker，其余路径由 assets 直接返回。
+# run_worker_first 必须为 true：默认情况下 Cloudflare 会让静态资源优先于 Worker，
+# 页面请求根本进不了 src/index.js，按域名分发就会失效。开启后由 Worker 先接管，
+# 处理完 API 与域名分发再回落到 assets。
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# 照片直播的存储桶（2026-12-14 已在 Cloudflare 控制台开通 R2 并创建，桶名 photo）。
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "photo"

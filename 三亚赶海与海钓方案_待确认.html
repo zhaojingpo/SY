@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三亚赶海与海钓方案 · 待确认</title>
+<style>
+  :root{
+    --ink:#17333f;--ink-soft:#4a6673;--sea:#0e7c86;--sea-deep:#075a63;
+    --sand:#f6e9d2;--sand-deep:#e8cf9f;--coral:#e2603f;--bg:#fbf8f2;
+    --card:#ffffff;--line:#e3e9e8;--shadow:0 6px 24px rgba(16,75,84,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 22px 64px}
+  header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b6c77 0%,#0e8b8f 55%,#26a69a 100%);
+    color:#fff;border-radius:18px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+  header::after{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+  h1{margin:0;font-size:30px;line-height:1.3}
+  .sub{margin:10px 0 0;font-size:14px;opacity:.92}
+  .eyebrow{font-size:12px;letter-spacing:.22em;opacity:.85;margin:0 0 8px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;position:relative;z-index:1}
+  .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 13px;border-radius:999px;font-size:12px}
+  section{margin-top:32px}
+  h2{font-size:20px;margin:0 0 12px;padding-left:13px;border-left:4px solid var(--sea);line-height:1.3}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--sea-deep)}
+  .note{background:var(--sand);border:1px solid var(--sand-deep);border-radius:12px;padding:13px 17px;font-size:13px;color:#6b5328}
+  .note strong{color:#8a6119}
+  .warn{background:#fdeee9;border:1px solid #f3c5b6;border-radius:12px;padding:13px 17px;font-size:13px;color:#8f3a22;margin-top:12px}
+  .warn strong{color:#a93518}
+  .tablewrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#eff5f4;color:var(--sea-deep);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfc}
+  td:first-child{font-weight:700;color:var(--ink)}
+  .stars{white-space:nowrap;letter-spacing:1px;color:var(--coral)}
+  .tag{display:inline-block;background:#e6f2f2;color:var(--sea-deep);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700}
+  .tag.est{background:#f3ecdc;color:#8a6119}
+  .tag.best{background:#fdeee9;color:#a93518}
+  .verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sea);
+    border-radius:0 12px 12px 0;padding:14px 18px;margin-top:14px;font-size:14px}
+  .verdict b{color:var(--sea-deep)}
+  .recs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .rec.top{border-top:4px solid var(--sea)}
+  .rec.alt{border-top:4px solid var(--sand-deep)}
+  .rec .label{font-size:11px;letter-spacing:.1em;color:var(--ink-soft);font-weight:700}
+  .rec h4{margin:6px 0 8px;font-size:16px}
+  .rec p{font-size:13px;margin:0 0 6px;color:var(--ink-soft)}
+  .rec ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink-soft)}
+  .rec li{margin:3px 0}
+  .ask{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+  .ask ol{padding-left:20px;margin:8px 0 0}
+  .ask li{font-size:14px;margin:6px 0}
+  .check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow);font-size:13px}
+  .check div{margin:5px 0;color:var(--ink-soft)}
+  .check div::before{content:"☐ ";color:var(--sea)}
+  footer{margin-top:32px;font-size:12px;color:#8a9ea6;line-height:1.9;border-top:1px solid var(--line);padding-top:16px}
+  @media(max-width:760px){
+    .wrap{padding:16px 12px 40px}header{padding:24px 20px}h1{font-size:24px}
+    .recs{grid-template-columns:1fr}
+    .tablewrap{overflow-x:auto}table{min-width:760px}
+  }
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    header{box-shadow:none}
+    .tablewrap,.rec,.ask,.check,.verdict{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid-page}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">补充清单 · 待确认</p>
+  <h1>三亚赶海 &amp; 出海钓鱼方案</h1>
+  <p class="sub">2026/12/27–12/31 · 2 大 1 小（2 岁半）· 本文件只做选型与排期，不改动行程文件</p>
+  <div class="pillrow">
+    <span class="pill">赶海窗口全在上午</span>
+    <span class="pill">干潮逐日推迟约 40 分钟</span>
+    <span class="pill">12/27 潮位最低</span>
+    <span class="pill">休闲垂钓新规 12/1 起施行</span>
+  </div>
+</header>
+
+<section>
+  <h2>一、最关键的发现：赶海窗口全在上午，且逐日推迟</h2>
+  <p style="font-size:14px;margin:0 0 12px">三亚港属<strong>全日潮型为主</strong>，白天只有一次低潮，每天干潮时间往后推约 40 分钟。这直接决定了哪天赶海、几点出门。</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>日期</th><th>干潮时间</th><th>干潮潮高</th><th>建议赶海窗口</th><th>数据来源</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>12/27 周日</td><td>08:50</td><td>0.2 m <span class="tag best">最低·滩露最大</span></td><td>07:00–08:50</td><td><span class="tag">实测预报</span></td></tr>
+        <tr><td>12/28 周一</td><td>09:32</td><td>0.3 m</td><td>08:00–09:30</td><td><span class="tag">实测预报</span></td></tr>
+        <tr><td>12/29 周二</td><td>约 10:10</td><td>—</td><td>08:30–10:10</td><td><span class="tag est">推算</span></td></tr>
+        <tr><td>12/30 周三</td><td>约 10:50</td><td>—</td><td>09:00–10:50</td><td><span class="tag est">推算</span></td></tr>
+        <tr><td>12/31 周四</td><td>约 11:30</td><td>—</td><td>09:30–11:30</td><td><span class="tag est">推算</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="verdict">
+    <b>读表要点。</b>① <b>12/27 干潮仅 0.2 m，是这几天退得最远的一天</b>，礁石滩露出面积最大，但 08:50 干潮意味着 7 点多就得站到滩上，对 2 岁半偏早。② <b>12/31 干潮约 11:30 对返程日天然友好</b>——上午赶海、12:00 回住处洗澡吃饭、下午去机场，节奏正好。③ 12/29–12/31 潮汐站尚未放出数据，表中为推算值，须以出发前 3 天官方潮汐表为准。
+  </div>
+  <div class="warn">
+    <strong>浪高数据不可用于判断能否出海。</strong>潮汐站显示 12/27 约 1.78 m、12/28 约 1.69 m，与同期 2–3 级东风明显不匹配，疑为潮差口径。出海只看海事/气象部门的风浪预报。
+  </div>
+</section>
+
+<section>
+  <h2>二、赶海地点对比</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>地点</th><th>位置 / 车程</th><th>费用</th><th>优点</th><th>缺点</th><th>2 岁半适配</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>小东海</td>
+          <td>吉阳区，鹿回头村旁；红树林出发约 20–25 分钟</td>
+          <td>免费；2026 年增设免费清洗区和工具租赁点</td>
+          <td>沙滩平缓 + 礁石区都有，退潮露出大片滩涂，蛤蜊、小螃蟹、海螺、寄居蟹常见；离市区近、配套全</td>
+          <td>周末人多；礁石湿滑，必须穿防滑涉水鞋</td>
+          <td class="stars">★★★★★</td>
+        </tr>
+        <tr>
+          <td>后海村 / 皇后湾</td>
+          <td>海棠湾，蜈支洲岛码头旁；红树林出发约 50–60 分钟</td>
+          <td>沙滩免费；赶海导览约 50 元/人（含向导 + 工具）</td>
+          <td>沙滩与礁石交界，退潮能摸到小螃蟹和螺；渔村氛围热闹，赶完海就地吃饭歇脚</td>
+          <td>冲浪村人多车多，停车紧张；工作日比周末从容</td>
+          <td class="stars">★★★★☆</td>
+        </tr>
+        <tr>
+          <td>西岛渔村</td>
+          <td>肖旗港码头乘船 15 分钟；红树林出发 10–15 分钟到码头</td>
+          <td>门船票成人约 95 元（含往返），儿童优待约 49 元</td>
+          <td>400 年渔村，牛王岭周边礁石滩成熟，慢生活，可与海岛半日合并</td>
+          <td>仍要坐船；岛上靠步行或租电瓶车（约 40 元/天）</td>
+          <td class="stars">★★★★☆</td>
+        </tr>
+        <tr>
+          <td>椰梦长廊</td>
+          <td>红树林旁，步行可达</td>
+          <td>免费</td>
+          <td>零车程、零成本保底</td>
+          <td>纯沙滩无礁石，只能捡贝壳和沙蟹，收获少</td>
+          <td class="stars">★★★☆☆</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="verdict">
+    <b>我的建议。</b>首选<b>小东海</b>——免费、离红树林 20 多分钟、滩涂大、配套齐，是带 2 岁半第一次赶海最省心的选择。住海棠湾则改为<b>后海村</b>，步行可达还能在渔村吃饭。<b>西岛</b>适合和上岛合并，不必为赶海单独跑一趟。<b>椰梦长廊</b>留作"孩子不想出门"的保底。
+  </div>
+  <div class="warn">
+    <strong>生态红线。</strong>2026 年新版《三亚市海洋生态保护条例》<strong>禁止带走活体珊瑚、海星、海胆</strong>，只能拍照、观察后放归。这次赶海是"观察式"玩法，不是带回战利品。翻过的石头记得放回原位。
+  </div>
+  <div class="note">
+    <strong>装备清单。</strong>防滑涉水鞋（礁石区必备，别穿拖鞋）· 小桶、小铲、棉线手套（孩子翻石头不划手）· 换洗衣物一套、毛巾 · 防晒衣 / 帽子 / 防晒霜（12 月底紫外线仍强）
+  </div>
+</section>
+
+<section>
+  <h2>三、出海钓鱼方案</h2>
+  <h3>合规背景（2026 年新变化）</h3>
+  <div class="note">
+    <strong>《海南自由贸易港休闲渔业促进规定》2026 年 12 月 1 日起施行</strong>（海南省人大常委会公告第 115 号）：休闲垂钓<strong>无需办理捕捞许可证</strong>，但必须在划定的水域和时段内、使用合规钓具；不得钓国家重点保护水生野生动物，不得使用破坏生态的饵料、药剂或集鱼诱鱼工具。<br>
+    <strong>12 月不在伏季休渔期</strong>（2026 年休渔为 5/1 12:00–8/16 12:00），可正常垂钓。<br>
+    <strong>严禁</strong>在三亚珊瑚礁国家级自然保护区核心区违规登岛或抛锚垂钓；严禁捕捞留存苏眉鱼、海龟、砗磲、花鳗鲡等国家重点保护动物。<br>
+    <strong>结论：一定要订有资质的正规休闲渔船或游艇</strong>，不要找"渔船私下带人"。船长是现场安全第一责任人，每航次配安全员。
+  </div>
+  <h3>三种玩法对比</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>方式</th><th>费用（参考）</th><th>时长</th><th>优点</th><th>缺点</th><th>建议</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>近岸拼船<br><span style="font-weight:400;color:#4a6673">快艇 / 钓鱼艇</span></td>
+          <td>约 99–299 元/人；三亚湾 4 小时含竿饵、探鱼器、船长指导约 188 元起/人</td>
+          <td>3–4 小时</td>
+          <td>便宜、时间可控、水浅浪小，适合第一次；三亚湾、大小东海近岸</td>
+          <td>与陌生人拼船、路线固定、鱼获看运气</td>
+          <td><span class="tag best">推荐</span></td>
+        </tr>
+        <tr>
+          <td>包船海钓</td>
+          <td>4 小时约 1499 元起（整船）</td>
+          <td>4 小时</td>
+          <td>私密、钓点可商量、钓到的鱼可船上现做现吃</td>
+          <td>一个人包船性价比低</td>
+          <td>除非想带家人上船</td>
+        </tr>
+        <tr>
+          <td>专业海钓艇<br><span style="font-weight:400;color:#4a6673">远海</span></td>
+          <td>约 500–1000 元/人</td>
+          <td>8 小时</td>
+          <td>鱼探系统 + 专业导钓，可钓大鱼</td>
+          <td>时间太长回不来陪家人；晕船风险高</td>
+          <td>不建议</td>
+        </tr>
+        <tr>
+          <td>岸钓</td>
+          <td>免费</td>
+          <td>自由</td>
+          <td>零成本、随时可撤</td>
+          <td>收获随机，需自备装备；码头和保护区有禁钓区</td>
+          <td>备选</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="verdict">
+    <b>我的建议：只订 1 个成人位的近岸拼船半日（3–4 小时），约 150–300 元。</b>你是一个人出海，时间必须可控；远海 8 小时既回不来陪家人，12 月底风浪下晕船风险也高。<b>不建议带 2 岁半孩子上船</b>——快艇颠簸加海况不确定，孩子容易晕船受惊，且多数船对幼童有年龄或占位限制；老婆孩子在酒店或沙滩玩更稳妥。
+  </div>
+  <div class="note">
+    <strong>订票要点。</strong>选可退改的产品，出海前一天看风浪预报再决定 · 提前半小时吃晕船药 · 物理防晒（长袖、帽子、偏光镜）· 问清是否含鱼竿、鱼饵、探鱼器、救生衣 · 确认出发码头：三亚湾 / 凤凰岛 / 鸿洲码头离红树林最近
+  </div>
+</section>
+
+<section>
+  <h2>四、关键排期：钓鱼和赶海放哪天</h2>
+  <div class="recs">
+    <div class="rec top">
+      <div class="label">方案甲 · 推荐</div>
+      <h4>12/27 钓鱼 + 12/30 赶海</h4>
+      <p><b>12/27 上午你去近岸拼船钓鱼</b>（07:30–08:00 出发，12:00 前回）；老婆带娃用掉红树林套餐里的<b>一次水乐园</b>。中午一起吃饭、孩子午睡，下午椰梦长廊挖沙看日落。</p>
+      <p><b>12/30 上午赶海</b>（干潮约 10:50，09:00–10:50 出门），下午沙滩 / 酒店泳池。</p>
+      <ul>
+        <li>红树林离肖旗港码头 10–15 分钟，离三亚湾各出海码头也近，<b>零长途</b></li>
+        <li>套餐里的水乐园正好交给老婆孩子，两个人的上午各得其乐</li>
+        <li>避开 12/27 那个 08:50 的早潮，孩子刚到第二天不用 7 点多出门</li>
+      </ul>
+    </div>
+    <div class="rec alt">
+      <div class="label">方案乙 · 续住红树林时</div>
+      <h4>12/27 钓鱼 + 12/31 赶海</h4>
+      <p><b>12/27 上午钓鱼</b>不变。<b>12/31 上午赶海</b>（干潮约 11:30，09:30–11:30），12:00 回酒店洗澡吃饭，15:30 出发去机场；12/30 整天留给沙滩和泳池。</p>
+      <ul>
+        <li>红树林去小东海约 20 分钟，去椰梦长廊步行可达，返程日最灵活</li>
+        <li>代价：返程日节奏偏紧，赶海后只剩约 3 小时缓冲</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn">
+    <strong>风浪备选。</strong>12 月底预报有东北风 5–6 级。若 <strong>12/27 风浪大不能出海</strong>：① 改到 12/30 上午钓鱼，赶海顺延到 12/31 上午；② 或放弃海钓，改成红树林内活动 + 岸钓体验。赶海本身不受风浪影响（礁石滩反而更有货），但浪大时不要下礁石区。
+  </div>
+</section>
+
+<section>
+  <h2>五、住宿与赶海的联动（影响你订后两晚酒店）</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>后两晚住处</th><th>赶海去哪</th><th>车程</th><th>返程出发时间</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>亚龙湾</td><td>小东海 / 太阳湾</td><td>约 25 分钟</td><td>14:45</td></tr>
+        <tr><td>海棠湾</td><td>后海村 / 皇后湾（步行可达）</td><td>约 10 分钟</td><td>14:00</td></tr>
+        <tr><td>续住红树林（三亚湾）</td><td>小东海；保底椰梦长廊</td><td>约 20–25 分钟</td><td>15:30</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="verdict">
+    <b>很看重赶海 → 后两晚住海棠湾最顺</b>：后海村就在蜈支洲岛码头旁，退潮走几步就是礁石滩，还能在渔村吃饭；代价是返程 14:00 出发，比三亚湾紧一个半小时。<br>
+    <b>更看重沙滩质量和返程从容 → 住亚龙湾</b>：沙滩最细浪最小，赶海开 25 分钟去小东海也完全可行。
+  </div>
+</section>
+
+<section>
+  <h2>六、需要你确认三件事</h2>
+  <div class="ask">
+    <ol>
+      <li><b>钓鱼定在 12/27 上午可以吗</b>（约 150–300 元/人，拼船半日）？还是想换一天 / 改成岸钓？</li>
+      <li><b>赶海放 12/30 上午（方案甲）还是 12/31 上午（方案乙）？</b></li>
+      <li><b>后两晚住亚龙湾 / 海棠湾 / 续住红树林</b>——这一项同时决定赶海地点和返程出发时间。</li>
+    </ol>
+    <p style="font-size:13px;color:#4a6673;margin:12px 0 0">三项定了我就出最终版行程，把水乐园、钓鱼、赶海、潮汐窗口和返程时间全部排进去。</p>
+  </div>
+</section>
+
+<section>
+  <h2>附：出发前 3 天复核清单</h2>
+  <div class="check">
+    <div>三亚港潮汐表（重点看 12/29–12/31 的干潮时间，修正推算值）</div>
+    <div>气象 / 海事风浪预报（决定能否出海钓鱼）</div>
+    <div>西岛码头班次（12/11–12/31 改夏季码头）、蜈支洲岛冬季码头</div>
+    <div>拼船产品的退改政策与出发码头</div>
+    <div>红树林套餐水乐园的使用规则（是否需预约、当日有效）</div>
+  </div>
+</section>
+
+<footer>
+  信息检索日期：2026-12-14。潮汐为天文潮位，不含气象增减水，出发前 3 天必须复核。<br>
+  依据来源：海南省人大常委会《海南自由贸易港休闲渔业促进规定》（2026/12/1 施行）· 海南省农业农村厅 2026 年伏季休渔告知书 · 三亚港潮汐预报 · 景区与船家公开报价。<br>
+  门票、票价、船班以景区及商家当日公示为准。
+</footer>
+
+</div>
+</body>
+</html>

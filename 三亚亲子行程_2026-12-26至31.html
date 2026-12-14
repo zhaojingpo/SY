@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三亚亲子行程 · 2026.12.26–12.31 · 优化版 v4（西岛）/ 原方案 v3（亚龙湾）</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --ink:#17333f;--ink-soft:#4a6673;--sea:#0e7c86;--sea-deep:#075a63;
+    --sand:#f6e9d2;--sand-deep:#e8cf9f;--coral:#e2603f;--bg:#fbf8f2;
+    --card:#ffffff;--line:#e3e9e8;--shadow:0 6px 24px rgba(16,75,84,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 22px 64px}
+  header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b6c77 0%,#0e8b8f 55%,#26a69a 100%);
+    color:#fff;border-radius:18px;padding:34px 36px 30px;box-shadow:var(--shadow)}
+  header::after{content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+  h1{margin:0;font-size:30px;line-height:1.3}
+  .sub{margin:10px 0 0;font-size:14px;opacity:.92}
+  .eyebrow{font-size:12px;letter-spacing:.22em;opacity:.85;margin:0 0 8px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;position:relative;z-index:1}
+  .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 13px;border-radius:999px;font-size:12px}
+  section{margin-top:32px}
+  h2{font-size:20px;margin:0 0 12px;padding-left:13px;border-left:4px solid var(--sea);line-height:1.3}
+  .note{background:var(--sand);border:1px solid var(--sand-deep);border-radius:12px;padding:13px 17px;font-size:13px;color:#6b5328;margin-top:12px}
+  .note strong{color:#8a6119}
+  .warn{background:#fdeee9;border:1px solid #f3c5b6;border-radius:12px;padding:13px 17px;font-size:13px;color:#8f3a22;margin-top:12px}
+  .warn strong{color:#a93518}
+  .tablewrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#eff5f4;color:var(--sea-deep);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcfc}
+  td:first-child{font-weight:700;color:var(--ink)}
+  .tag{display:inline-block;background:#e6f2f2;color:var(--sea-deep);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700}
+  .tag.est{background:#f3ecdc;color:#8a6119}
+  .tag.key{background:#fdeee9;color:#a93518}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:16px}
+  .day h3{margin:0 0 4px;font-size:18px;color:var(--ink)}
+  .day .lead{font-size:13px;color:var(--ink-soft);margin:0 0 12px}
+  .day .tablewrap{box-shadow:none;border-radius:10px}
+  .check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow);font-size:13px}
+  .check div{margin:5px 0;color:var(--ink-soft)}
+  .check div::before{content:"☐ ";color:var(--sea)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);font-size:13px}
+  .box h4{margin:0 0 8px;font-size:15px;color:var(--sea-deep)}
+  .box ul{margin:0;padding-left:18px}
+  .box li{margin:4px 0;color:var(--ink-soft)}
+  footer{margin-top:32px;font-size:12px;color:#8a9ea6;line-height:1.9;border-top:1px solid var(--line);padding-top:16px}
+
+  .root input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+  .switchbar{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.96);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:22px;box-shadow:var(--shadow)}
+  .switchbar .cap{font-size:12px;color:var(--ink-soft);margin:0 0 8px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px}
+  .tabs label{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:999px;padding:7px 15px;font-size:13px;transition:all .15s;user-select:none}
+  .tabs label:hover{border-color:var(--sea);color:var(--sea-deep)}
+  .tabs label b{font-weight:700}
+  .only-main,.only-a,.only-b,.only-c{display:none}
+  #p-main:checked ~ .wrap .only-main,
+  #p-a:checked ~ .wrap .only-a,
+  #p-b:checked ~ .wrap .only-b,
+  #p-c:checked ~ .wrap .only-c{display:block}
+  #p-main:checked ~ .wrap label[for=p-main],
+  #p-a:checked ~ .wrap label[for=p-a],
+  #p-b:checked ~ .wrap label[for=p-b],
+  #p-c:checked ~ .wrap label[for=p-c]{background:var(--sea);border-color:var(--sea);color:#fff}
+  .planpanel{border-radius:14px;padding:18px 20px;margin-top:14px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+  .planpanel h4{margin:0 0 8px;font-size:16px}
+  .planpanel.main{border-left:4px solid var(--sea)}
+  .planpanel.pa{border-left:4px solid #d99a1e}
+  .planpanel.pb{border-left:4px solid var(--coral)}
+  .planpanel.pc{border-left:4px solid #5b7fa6}
+  .planpanel ul{margin:8px 0 0;padding-left:20px;font-size:13px}
+  .planpanel li{margin:5px 0}
+  .inlinenote{border-radius:10px;padding:11px 15px;margin-top:12px;font-size:13px;border:1px solid var(--line);background:#fff}
+  .inlinenote.main{border-left:4px solid var(--sea)}
+  .inlinenote.a{border-left:4px solid #d99a1e;background:#fffaf0}
+  .inlinenote.b{border-left:4px solid var(--coral);background:#fdf3f0}
+  .inlinenote.c{border-left:4px solid #5b7fa6;background:#f4f7fb}
+  .inlinenote b{color:var(--ink)}
+
+  /* —— 版本切换：v3 原方案（亚龙湾）/ v4 优化版（西岛） —— */
+  .root input[type=radio].ver{position:absolute;opacity:0;pointer-events:none}
+  .only-v3,.only-v4{display:none}
+  #v3:checked ~ .wrap .only-v3,
+  #v4:checked ~ .wrap .only-v4{display:block}
+  #v3:checked ~ .wrap .pillrow.only-v3,
+  #v4:checked ~ .wrap .pillrow.only-v4{display:flex}
+  #v3:checked ~ .wrap span.only-v3,
+  #v4:checked ~ .wrap span.only-v4{display:inline}
+  #v3:checked ~ .wrap li.only-v3,
+  #v4:checked ~ .wrap li.only-v4{display:list-item}
+  #v3:checked ~ .wrap label[for=v3],
+  #v4:checked ~ .wrap label[for=v4]{
+    background:linear-gradient(135deg,#0fa3b8,#3fd0d8);border-color:transparent;color:#fff;
+    box-shadow:0 6px 16px rgba(15,163,184,.35);
+  }
+  .versbar{background:var(--card);border:2px solid var(--line);border-radius:20px;
+    padding:14px 16px;margin-top:22px;box-shadow:var(--shadow)}
+  .versbar .cap{font-size:12px;color:var(--ink-soft);margin:0 0 8px}
+  .versbar .tabs label{padding:9px 17px;font-size:13.5px}
+  .versbar .tabs label small{display:block;font-weight:400;font-size:11px;opacity:.85;margin-top:1px}
+  .vbadge{display:inline-block;background:var(--sun);color:#7a4b00;border-radius:999px;
+    padding:2px 11px;font-size:12px;font-weight:800;margin-right:8px;vertical-align:1px}
+  .vbadge.old{background:#e9f2f4;color:#5d7078}
+  .newbox{background:linear-gradient(180deg,#f1fdfe,#ffffff);border:2px dashed var(--aqua);
+    border-radius:20px;padding:18px 20px;margin-top:14px;font-size:13px}
+
+  /* —— 常驻「回到 v3 / 回到 v4」入口 —— */
+  .backbar{position:fixed;right:18px;bottom:18px;z-index:60;display:none;
+    align-items:center;gap:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border:2px solid var(--line);border-radius:999px;padding:8px 8px 8px 16px;
+    box-shadow:0 10px 28px rgba(16,75,84,.18);font-size:12.5px;color:var(--ink-soft)}
+  #v3:checked ~ .wrap .backbar.b3,
+  #v4:checked ~ .wrap .backbar.b4{display:flex}
+  .backbar .lab{background:linear-gradient(135deg,#0fa3b8,#3fd0d8);color:#fff;border:0;
+    border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;cursor:pointer;
+    white-space:nowrap;box-shadow:0 4px 12px rgba(15,163,184,.35)}
+  .backbar .lab:hover{filter:brightness(1.06)}
+  .backbar .cur{white-space:nowrap}
+  .backbar .cur b{color:var(--sea-deep)}
+
+  /* —— 12/28 四选一对比表 / 民宿候选表 —— */
+  table.cmp{min-width:880px}
+  table.cmp td:first-child{white-space:nowrap}
+  table.cmp .best{background:#f1fdfe}
+  table.cmp thead th.best{background:#d9f5f8}
+  .rec{display:inline-block;background:var(--sun);color:#7a4b00;border-radius:999px;
+    padding:1px 9px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:1px}
+  .ok{color:#0a7488;font-weight:700}
+  .no{color:#a93518;font-weight:700}
+  .backbox{background:var(--card);border:2px dashed var(--sea);border-radius:18px;
+    padding:16px 20px;margin-top:22px;font-size:13px;text-align:center}
+  .backbox .lab{display:inline-block;background:linear-gradient(135deg,#0fa3b8,#3fd0d8);
+    color:#fff;border-radius:999px;padding:9px 20px;font-weight:700;font-size:13px;
+    cursor:pointer;margin-top:8px;box-shadow:0 6px 16px rgba(15,163,184,.3)}
+  @media(max-width:760px){
+    .backbar{right:10px;left:10px;bottom:10px;justify-content:space-between;padding:7px 7px 7px 14px}
+  }
+  @media(max-width:430px){
+    .backbar .cur{display:none}
+    .backbar{left:auto;right:10px;justify-content:flex-end}
+  }
+  .newbox h4{margin:0 0 8px;font-size:16px;color:var(--sea-deep)}
+  .newbox ul{margin:8px 0 0;padding-left:20px}
+  .newbox li{margin:5px 0}
+  .day .newbox{box-shadow:none}
+
+  /* —— 顶部快捷入口 —— */
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+  .quick a{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;
+    box-shadow:var(--shadow);transition:all .15s}
+  .quick a:hover{border-color:var(--sea);background:#f6fbfb;transform:translateY(-1px)}
+  .quick .ico{font-size:26px;line-height:1;flex:none}
+  .quick .tt{font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
+  .quick .ds{font-size:12px;color:var(--ink-soft);line-height:1.5;margin-top:2px}
+  .quick .go{margin-left:auto;font-size:12px;color:var(--sea);font-weight:700;white-space:nowrap}
+  @media(max-width:700px){.quick{grid-template-columns:1fr}}
+
+  @media(max-width:760px){
+    .wrap{padding:16px 12px 40px}header{padding:24px 20px}h1{font-size:24px}
+    .two{grid-template-columns:1fr}
+    .tablewrap{overflow-x:auto}table{min-width:700px}
+    .tabs label{font-size:12px;padding:6px 11px}
+  }
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    header{box-shadow:none}
+    .switchbar{position:static;box-shadow:none}
+    .tablewrap,.day,.box,.check,.planpanel{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid-page}
+    .only-main,.only-a,.only-b,.only-c{display:block !important}
+    .tabs,.versbar,.backbar{display:none}
+    .switchbar .cap::after{content:"（打印版：当前所选版本的所有预案全部展开）";font-weight:700}
+  }
+</style>
+
+<style id="sanya-theme">
+  /* —— 三亚海岛配色：碧海 / 沙滩 / 珊瑚 / 椰绿 / 阳光黄 —— */
+  :root{
+    --ink:#12414d;--ink-soft:#4f7480;
+    --sea:#0fa3b8;--sea-deep:#0a7488;
+    --aqua:#3fd0d8;--sky:#e9f9fc;
+    --sand:#fff4dc;--sand-deep:#f6d79a;
+    --coral:#ff6f59;--sun:#ffc940;--palm:#2fae7b;--pink:#ff9cc0;--lilac:#b79cf0;
+    --bg:#f4fbfc;--card:#ffffff;--line:#d7edf0;
+    --shadow:0 10px 30px rgba(10,116,136,.13);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(circle at 8% 6%, rgba(255,201,64,.26) 0 110px, transparent 112px),
+      radial-gradient(circle at 92% 12%, rgba(63,208,216,.22) 0 150px, transparent 152px),
+      radial-gradient(circle at 86% 78%, rgba(255,156,192,.16) 0 170px, transparent 172px),
+      radial-gradient(circle at 10% 82%, rgba(47,174,123,.14) 0 150px, transparent 152px),
+      linear-gradient(180deg,#e9f9fc 0%,#f5fcfd 42%,#fff8e9 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+  }
+  /* 细小的波点底纹，像沙滩上的小贝壳 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(15,163,184,.10) 1.5px, transparent 1.7px);
+    background-size:26px 26px;opacity:.55;
+  }
+  .wrap{position:relative;z-index:1}
+
+  /* —— 顶部大标题区：碧海渐变 + 太阳 + 浪花 + 小螃蟹 —— */
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#0a8ea6 0%,#17b3c6 48%,#62dcc6 100%);
+    border-radius:28px;padding:34px 36px 50px;
+    box-shadow:0 14px 36px rgba(10,116,136,.24);
+  }
+  header::before{
+    content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff6c2 0%,#ffd45e 52%,rgba(255,196,46,0) 72%);
+  }
+  header::after{
+    content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;
+    border-radius:50%;background:rgba(255,255,255,.10);
+  }
+  header h1,header .sub,header .eyebrow,header .pillrow,header .nav{position:relative;z-index:2}
+  header h1{font-weight:800;letter-spacing:.5px;text-shadow:0 2px 10px rgba(6,70,84,.25)}
+  header .pill,header .nav a{
+    background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);
+    font-weight:700;border-radius:999px;
+  }
+  header .nav a:hover{background:rgba(255,255,255,.36)}
+  .hwave{position:absolute;left:0;bottom:0;width:100%;height:30px;z-index:1;
+    color:rgba(255,255,255,.30);display:block}
+  .hbub{position:absolute;border-radius:50%;background:rgba(255,255,255,.24);z-index:1}
+  .hcrab{position:absolute;right:30px;bottom:24px;width:78px;height:auto;z-index:2;
+    filter:drop-shadow(0 4px 6px rgba(6,70,84,.25))}
+
+  /* —— 卡片：更圆、更软，带一条糖果色顶边 —— */
+  .c,.day,.box,.check,.panel,.planpanel,.tablewrap,.up,.empty,.switchbar,.quick a{
+    border-radius:20px;border-color:var(--line);box-shadow:var(--shadow);
+  }
+  .c{position:relative;overflow:hidden;padding-top:19px}
+  .c::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:6px;
+    background:linear-gradient(90deg,var(--aqua),var(--sun),var(--coral));
+  }
+  .day{position:relative;overflow:hidden}
+  .day::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,var(--aqua),var(--palm));
+  }
+  .day h3{padding-left:6px}
+
+  /* —— 小标题：胶囊底色，像泳圈 —— */
+  h2,.panel h2,.up h2{
+    border-left:none;padding:8px 18px;border-radius:16px;font-weight:800;
+    background:linear-gradient(90deg,#e2f7fa,#fff4dc);display:inline-block;
+  }
+
+  /* —— 按钮与方案切换：圆润、弹跳 —— */
+  .btn,.tabs label{border-radius:999px;font-weight:700;border-width:2px;
+    transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover,.tabs label:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(135deg,#0fa3b8,#3fd0d8);border-color:transparent;
+    box-shadow:0 6px 16px rgba(15,163,184,.35)}
+  #p-main:checked ~ .wrap label[for=p-main],
+  #p-a:checked ~ .wrap label[for=p-a],
+  #p-b:checked ~ .wrap label[for=p-b],
+  #p-c:checked ~ .wrap label[for=p-c]{
+    background:linear-gradient(135deg,#0fa3b8,#3fd0d8);border-color:transparent;color:#fff;
+    box-shadow:0 6px 16px rgba(15,163,184,.35);
+  }
+  .switchbar{border-width:2px}
+
+  /* —— 表格 —— */
+  thead th{background:linear-gradient(90deg,#e2f7fa,#f0fbfd);color:#0a7488}
+  tbody tr:hover{background:#f6fdfe}
+
+  /* —— 标签：糖果色 —— */
+  .bd,.tag{border-radius:999px;padding:3px 11px}
+  .bd.good{background:#dff7ea;color:#12855a}
+  .bd.caution,.bd.est,.tag.est{background:#fff1cf;color:#9a6a10}
+  .bd.bad,.tag.key{background:#ffe6e0;color:#c2401f}
+  .bd.unknown{background:#eef4f6;color:#5d7078}
+  .bd.src,.tag{background:#e2f7fa;color:#0a7488}
+
+  /* —— 提示条 —— */
+  .note{background:#fff7e3;border-color:var(--sand-deep);color:#7a5a1c;border-radius:16px}
+  .warn,.err{background:#fff0ec;border-color:#ffc4b8;color:#a9371c;border-radius:16px}
+  .ok{background:#dff7ea;border-color:#b9e6cd;color:#12855a;border-radius:16px}
+
+  /* —— 主页两个入口：图标放进小圆盘，悬停时轻轻歪一下 —— */
+  .quick a{border-width:2px;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .quick a:hover{transform:translateY(-3px) rotate(-.4deg);
+    box-shadow:0 14px 30px rgba(10,116,136,.18);border-color:var(--aqua)}
+  .quick .ico{
+    width:48px;height:48px;border-radius:50%;flex:none;font-size:24px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#fff4dc,#ffe2a8);
+  }
+  .quick a:nth-child(2) .ico{background:linear-gradient(135deg,#e2f7fa,#b9ecf2)}
+
+  /* —— 清单前缀换成小贝壳 —— */
+  .check div::before{content:"🐚 "}
+
+  /* —— 照片墙：圆角更大，悬停时轻微歪头 —— */
+  .ph{border-radius:18px;border-width:2px;transition:transform .18s,box-shadow .18s}
+  .ph:hover{transform:translateY(-4px) rotate(.6deg);box-shadow:0 14px 28px rgba(10,116,136,.2)}
+  .ph img{height:220px}
+
+  footer{border-top:2px dotted var(--line);color:#6d8f99}
+
+  @media(max-width:760px){
+    header{padding:24px 20px 44px;border-radius:22px}
+    .hcrab{width:56px;right:14px;bottom:18px}
+  }
+  @media print{
+    body{background:#fff}
+    body::before,.hwave,.hbub,.hcrab{display:none}
+    header{background:#0a8ea6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="root">
+<input type="radio" name="ver" class="ver" id="v3">
+<input type="radio" name="ver" class="ver" id="v4" checked>
+<input type="radio" name="plan" id="p-main" checked>
+<input type="radio" name="plan" id="p-a">
+<input type="radio" name="plan" id="p-b">
+<input type="radio" name="plan" id="p-c">
+
+<div class="wrap">
+
+<div class="quick">
+  <a href="weather.html">
+    <span class="ico">🌊</span>
+    <span>
+      <span class="tt">实时天气 · 潮汐 · 风浪</span>
+      <span class="ds">12/26–12/31 逐日预报，含干潮时刻与出海、赶海适宜度</span>
+    </span>
+    <span class="go">查看 →</span>
+  </a>
+  <a href="album.html">
+    <span class="ico">📷</span>
+    <span>
+      <span class="tt">照片直播</span>
+      <span class="ds">旅途照片实时上传，亲友打开就能看</span>
+    </span>
+    <span class="go">进入 →</span>
+  </a>
+</div>
+
+<header>
+  <p class="eyebrow">
+    <span class="only-v3">最终执行版 · v3</span>
+    <span class="only-v4">优化版 · v4 · 西岛</span>
+  </p>
+  <h1>三亚亲子行程 · 2026.12.26 – 12.31</h1>
+  <p class="sub only-v3">Steven + 太太 + 女儿（2 岁半）· 6 天 5 晚 · 前三晚三亚湾红树林 / 后两晚亚龙湾</p>
+  <p class="sub only-v4">Steven + 太太 + 女儿（2 岁半）· 6 天 5 晚 · 前三晚三亚湾红树林 / 后两晚西岛渔村</p>
+  <div class="pillrow only-v3">
+    <span class="pill">12/27 你出海钓鱼</span>
+    <span class="pill">12/27 娘俩水乐园</span>
+    <span class="pill">12/30 太阳湾赶海</span>
+    <span class="pill">12/31 14:45 出发返程</span>
+  </div>
+  <div class="pillrow only-v4">
+    <span class="pill">12/27 你出海钓鱼</span>
+    <span class="pill">12/27 娘俩水乐园</span>
+    <span class="pill">12/28 天涯小镇慢日</span>
+    <span class="pill">12/29 上西岛</span>
+    <span class="pill">12/30 西岛赶海</span>
+    <span class="pill">12/31 13:45 离岛返程</span>
+  </div>
+<div class="hdeco" aria-hidden="true">
+  <span class="hbub" style="left:6%;top:22%;width:16px;height:16px"></span>
+  <span class="hbub" style="left:11%;top:58%;width:9px;height:9px"></span>
+  <span class="hbub" style="left:34%;top:14%;width:11px;height:11px"></span>
+  <span class="hbub" style="left:62%;top:70%;width:13px;height:13px"></span>
+  <svg class="hwave" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path fill="currentColor" d="M0,28 C150,58 300,0 450,28 C600,58 750,0 900,28 C1050,58 1150,18 1200,28 L1200,60 L0,60 Z"/>
+  </svg>
+  <svg class="hcrab" viewBox="0 0 100 84">
+    <g fill="none" stroke="#ff6f59" stroke-width="6" stroke-linecap="round">
+      <path d="M16 58 q-10 6 -4 14"/><path d="M24 64 q-9 8 -2 16"/><path d="M84 58 q10 6 4 14"/><path d="M76 64 q9 8 2 16"/>
+    </g>
+    <g fill="#ff6f59">
+      <ellipse cx="50" cy="48" rx="30" ry="22"/>
+      <circle cx="22" cy="24" r="11"/><circle cx="78" cy="24" r="11"/>
+      <path d="M13 18 l9 -10 l9 10 z"/><path d="M69 18 l9 -10 l9 10 z"/>
+    </g>
+    <circle cx="40" cy="42" r="6" fill="#fff"/><circle cx="60" cy="42" r="6" fill="#fff"/>
+    <circle cx="41" cy="43" r="2.8" fill="#12414d"/><circle cx="61" cy="43" r="2.8" fill="#12414d"/>
+    <path d="M41 57 q9 7 18 0" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <circle cx="30" cy="53" r="3.5" fill="#ff9cc0"/><circle cx="70" cy="53" r="3.5" fill="#ff9cc0"/>
+  </svg>
+</div>
+</header>
+
+<div class="versbar">
+  <p class="cap">行程版本 —— 两版都保留，随时可来回切换对比。<b>v4 是按老婆的意见新做的优化版</b>：12/28 不去水族馆和免税店，改三亚湾慢日；后两晚从亚龙湾改成住西岛，住在岛上退潮就能赶海。</p>
+  <div class="tabs">
+    <label for="v4"><b>优化版 v4</b> · 西岛<small>12/28 天涯小镇 · 后两晚住西岛</small></label>
+    <label for="v3"><b>原方案 v3</b> · 亚龙湾<small>12/28 海棠湾水族馆 · 后两晚亚龙湾</small></label>
+  </div>
+</div>
+
+<div class="switchbar">
+  <p class="cap">出发前一天看风浪预报，点下面按钮切换到对应方案 —— 行程里受影响的日子会同步变化。</p>
+  <div class="tabs">
+    <label for="p-main"><b>主方案</b> · 天气好</label>
+    <label for="p-a"><b>预案 A</b> · 12/27 不能出海</label>
+    <label for="p-b"><b>预案 B</b> · 全程风浪大</label>
+    <label for="p-c"><b>预案 C</b> · 遇下雨</label>
+  </div>
+</div>
+
+<section>
+  <h2>当前方案说明</h2>
+
+  <div class="only-v4">
+    <div class="newbox">
+      <h4><span class="vbadge">v4</span>优化版改了什么（对比原方案 v3）</h4>
+      <ul>
+        <li><b>12/28 整日重排</b>：不去水族馆、不去免税城。改成三亚湾慢日——睡到自然醒、上午在红树林玩、下午去<b>天涯小镇</b>（免费的蓝白渔村，五条巷子尽头都是海）看橘子海日落。原来去海棠湾要早起跑 60 分钟长途，现在全程不跑长途。</li>
+        <li><b>后两晚住西岛</b>：12/29 退房后从肖旗港坐船 15–20 分钟上岛，住渔村民宿。<b>住在岛上，退潮前 1 小时出门就能赶海</b>，不用像原来那样从亚龙湾早起开车赶路。</li>
+        <li><b>赶海从 1 次变 2 次</b>：12/30（干潮约 10:50）和 12/31（干潮约 11:30）上午各一次，第二次赶不赶随缘。</li>
+        <li><b>返程更近</b>：肖旗港 → 凤凰机场只有约 6.4 公里 / 15–17 分钟（亚龙湾是 32 公里 / 40 分钟）。代价是多一道船，所以离岛时间要卡死（13:45）。</li>
+        <li><b>新增"停航"风险</b>：这是 v4 唯一比 v3 差的地方，见下方红色区块。原方案 v3 不受影响，随时可以切回去。</li>
+      </ul>
+    </div>
+
+    <div class="only-main planpanel main">
+      <h4>主方案 · 天气好（默认）</h4>
+      <p style="margin:0;font-size:13px">12/27 上午你拼船海钓（09:00–13:00），老婆带娃用掉红树林套餐里的水乐园；12/28 天涯小镇慢日看日落；12/29 退房上西岛；12/30 上午西岛赶海；12/31 上午再赶一次海，13:45 离岛去机场。全程按下方逐日行程执行。</p>
+    </div>
+
+    <div class="only-a planpanel pa">
+      <h4>预案 A · 12/27 不能出海，但 12/28 可以</h4>
+      <ul>
+        <li><b>12/27</b>：取消海钓。<b>全家一起用掉水乐园</b>（你也下水陪孩子）——这是唯一能让你陪孩子玩水的上午，别浪费。下午照常椰梦长廊。</li>
+        <li><b>12/28 上午</b>：<b>海钓改到这天</b>。红树林离凤凰岛码头只有 10–15 分钟，08:15 出发、08:40 到、09:00 开航、13:00 返航，零长途，比从亚龙湾出发轻松得多。老婆带娃在园区玩。</li>
+        <li><b>12/28 下午</b>：午睡后照常去天涯小镇，只是从 15:30 玩到 18:15，时间略紧但日落不耽误。</li>
+        <li><b>12/30、12/31</b>：西岛赶海照常，不受钓鱼改期影响。</li>
+        <li><b>代价</b>：12/28 上午老婆要独自带娃（都在园区内，风险很低），且你这天没有上午的缓冲时间。</li>
+      </ul>
+    </div>
+
+    <div class="only-b planpanel pb">
+      <h4>预案 B · 全程风浪大，或不想折腾</h4>
+      <ul>
+        <li><b>不订船</b>。海钓改<b>岸钓</b>：12/27 或 12/28 在红树林附近三亚湾岸钓，或 12/30 在西岛礁石区岸钓——零成本、随时可撤，收获随机但不用坐船，需自备装备并避开禁钓区。</li>
+        <li><b>12/27</b>：全家水乐园 + 下午椰梦长廊。<b>12/28</b>：天涯小镇照常。</li>
+        <li><b>12/30</b>：照常西岛赶海。<b>礁石滩不受风浪影响，浪大时不下水、只在沙滩玩沙。</b></li>
+        <li><b>12/31</b>：照常返程。<b>但风浪大有可能停航</b> → 务必看下方「停航预案」。</li>
+      </ul>
+    </div>
+
+    <div class="only-c planpanel pc">
+      <h4>预案 C · 遇下雨</h4>
+      <ul>
+        <li><b>12/28</b>：天涯小镇是户外蓝白巷子，雨天不好拍也不好玩 → 改红树林室内：儿童乐园、今日 X 书屋、1+X 影城；或改去<b>鹿回头风景区</b>（免费，观海亭有遮挡，俯瞰三亚湾）。</li>
+        <li><b>12/29</b>：上岛那天下雨影响不大，渔村有雨棚和半室内点位。</li>
+        <li><b>12/30–12/31</b>：取消赶海，改逛半室内的百年珊瑚老屋、海上书房、女民兵展览馆、西岛文创馆，或泡民宿泳池。</li>
+        <li>海钓是否照常只看风浪，不看是否下雨。</li>
+      </ul>
+    </div>
+
+    <div class="warn" style="margin-top:16px">
+      <strong>⚠️ 停航预案（v4 专属 · 务必看）。</strong>这是住西岛唯一真正的新风险。12 月底三亚多东北风 5–6 级，海况差时景区会临时停航或调整码头（2026/12/11 起登/离岛码头已因冬季码头升降桥维保，临时改到夏季码头）。<br>
+      <b>① 12/29 上岛日</b>：若 12/28 晚预报大风或景区公告停航 → <b>别上岛</b>，后两晚改住三亚湾或天涯镇的陆地民宿（离码头近，12/30 视海况再决定要不要上岛）。<b>岛上民宿务必订「可免费取消」的房型。</b><br>
+      <b>② 12/31 离岛日（最危险）</b>：若 12/30 晚预报 12/31 停航 → <b>12/30 傍晚就提前离岛</b>，在肖旗港 / 凤凰机场附近住一晚，12/31 从容去机场。<b>宁可少玩半天，绝不能误机。</b><br>
+      <b>③ 确认渠道</b>：出发前 3 天和前 1 天各打一次景区电话 <b>0898-88910888</b>，确认船班、码头和次日天气；也可看顶部「实时天气 · 潮汐 · 风浪」页面。
+    </div>
+  </div>
+
+  <div class="only-v3">
+    <div class="only-main planpanel main">
+      <h4>主方案 · 天气好（默认）</h4>
+      <p style="margin:0;font-size:13px">12/27 上午你拼船海钓（09:00–13:00），老婆带娃用掉红树林套餐里的水乐园；12/30 上午太阳湾赶海，下午亚龙湾沙滩。全程按下方逐日行程执行。</p>
+    </div>
+
+    <div class="only-a planpanel pa">
+      <h4>预案 A · 12/27 不能出海，但 12/30 可以</h4>
+      <ul>
+        <li><b>12/27</b>：取消海钓。<b>全家一起用掉水乐园</b>（你也下水陪孩子）——这是唯一能让你陪孩子玩水的上午，别浪费。下午照常椰梦长廊。</li>
+        <li><b>12/30</b>：钓鱼改到这天上午。亚龙湾 → 凤凰岛码头约 45–50 分钟，需 <b>07:30 出发</b>、08:20 到、09:00 开航、13:00 返航。下午补觉 + 沙滩。</li>
+        <li><b>12/31</b>：赶海顺延到上午，干潮约 11:30，09:30–11:30 下滩，12:00 回酒店洗澡吃饭，14:45 出发，缓冲约 2.5 小时。</li>
+        <li><b>代价</b>：12/30 要早起赶路，12/31 返程日节奏偏紧。若 12/30 也起不来，直接走预案 B。</li>
+      </ul>
+    </div>
+
+    <div class="only-b planpanel pb">
+      <h4>预案 B · 全程风浪大，或不想折腾</h4>
+      <ul>
+        <li><b>12/27</b>：不订船。全家水乐园 + 下午椰梦长廊。</li>
+        <li><b>海钓改岸钓</b>：亚龙湾 / 太阳湾礁石区岸钓，零成本、随时可撤，收获随机但不用坐船。需自备装备，注意避开禁钓区。</li>
+        <li><b>12/30</b>：照常太阳湾赶海（礁石滩不受风浪影响，浪大时不下水只玩沙）。</li>
+        <li><b>12/31</b>：照常返程。</li>
+      </ul>
+    </div>
+
+    <div class="only-c planpanel pc">
+      <h4>预案 C · 遇下雨</h4>
+      <ul>
+        <li><b>12/28</b>：水族馆、免税城都是室内，雨天反而更合适，照常执行。</li>
+        <li><b>12/27</b>：若下雨，水乐园改到雨停后，或改玩室内儿童乐园、今日 X 书屋、1+X 影城。</li>
+        <li><b>12/30</b>：取消赶海，改酒店泳池 / 书屋 / 影城，或临时补一趟免税城。</li>
+        <li>海钓是否照常看风浪，不看是否下雨。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>核心信息（已全部锁定）</h2>
+  <div class="tablewrap only-v3">
+    <table>
+      <thead><tr><th style="width:150px">项目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>去程</td><td>12/26（周六）JD5164 · 萧山 T3 19:45 → 凤凰 22:50</td></tr>
+        <tr><td>返程</td><td>12/31（周四）GJ8256 · 凤凰 T1 18:00 → 萧山 20:45</td></tr>
+        <tr><td>前三晚</td><td>12/26–12/29 · 三亚湾红树林度假世界（木棉/椰林酒店，城市景观房），<span class="tag key">套餐含一次水乐园</span></td></tr>
+        <tr><td>后两晚</td><td>12/29–12/31 · <b>亚龙湾</b>（待订房，沙滩最细、浪最小）</td></tr>
+        <tr><td>钓鱼日</td><td><b>12/27 上午</b>，你一人出海；老婆带娃用掉水乐园</td></tr>
+        <tr><td>赶海日</td><td><b>12/30 上午</b>，亚龙湾 → 太阳湾礁石滩（车程约 8–10 分钟）</td></tr>
+        <tr><td>返程出发</td><td><b>14:45</b>（亚龙湾 → 凤凰机场约 40 分钟 / 32 公里，打车约 90–120 元）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap only-v4">
+    <table>
+      <thead><tr><th style="width:150px">项目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>去程</td><td>12/26（周六）JD5164 · 萧山 T3 19:45 → 凤凰 22:50</td></tr>
+        <tr><td>返程</td><td>12/31（周四）GJ8256 · 凤凰 T1 18:00 → 萧山 20:45</td></tr>
+        <tr><td>前三晚</td><td>12/26–12/29 · 三亚湾红树林度假世界（木棉/椰林酒店，城市景观房），<span class="tag key">套餐含一次水乐园</span></td></tr>
+        <tr><td>后两晚</td><td>12/29–12/31 · <b>西岛渔村民宿</b>（待订房）。<span class="tag key">出门即沙滩，退潮就能赶海</span>；<span class="tag est">条件不如酒店，订前务必确认细节</span></td></tr>
+        <tr><td>钓鱼日</td><td><b>12/27 上午</b>，你一人出海；老婆带娃用掉水乐园（若 12/27 风浪不行 → 改到 12/28 上午）</td></tr>
+        <tr><td>12/28</td><td><b>三亚湾慢日</b>：上午红树林玩，下午<b>天涯小镇</b>（免费蓝白渔村）看橘子海日落。<b>不去水族馆、不去免税店</b></td></tr>
+        <tr><td>赶海日</td><td><b>12/30 上午</b>（干潮约 10:50，推算值）+ <b>12/31 上午</b>（干潮约 11:30，推算值）两次机会，都在西岛</td></tr>
+        <tr><td>上岛</td><td>12/29 12:30 红树林出发 → 13:00 肖旗港码头 → 船 15–20 分钟 → 13:30 上岛。红树林 → 肖旗港约 15.5 公里 / 27–29 分钟</td></tr>
+        <tr><td>返程出发</td><td><b>13:45 离岛</b> → 14:05 到肖旗港 → 14:25 到凤凰机场 T1。<b>肖旗港 → 机场约 6.4 公里 / 15–17 分钟</b>，打车 20–30 元。<span class="tag key">最迟 15:00 前必须上船</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <strong>实际可玩</strong>：12/27–12/30 四个整天 + 12/31 上午。12/26 落地近 23:00，只入住睡觉。
+  </div>
+</section>
+
+<section>
+  <h2>带 2 岁半孩子的安排原则</h2>
+  <div class="two">
+    <div class="box">
+      <h4>节奏</h4>
+      <ul>
+        <li>一天只设一个"必须完成"的项目，其余可砍</li>
+        <li>午睡雷打不动（常规 12:30–15:00；12/27 顺延到 14:00–15:30）</li>
+        <li>单程车程尽量 45 分钟内</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>边界</h4>
+      <ul>
+        <li>每天 20:00 前回住处</li>
+        <li>海边活动只在上午 10:30 前或下午 16:00 后</li>
+        <li>保底方案永远是沙滩或酒店泳池，不花钱且孩子能玩两小时</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>逐日行程</h2>
+
+  <div class="day">
+    <h3>D0 · 12/26（周六）｜抵达夜</h3>
+    <p class="lead">落地近 23:00，当晚不安排任何活动。</p>
+    <div class="tablewrap">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">19:45</td><td>萧山 T3 起飞。机上备：小毯子、贴纸书、小零食、保温杯、替换衣物、退热贴</td></tr>
+          <tr><td>22:50</td><td>落地凤凰。红树林离机场很近，取行李上车后约 15–20 分钟到酒店。<b>建议提前预约带儿童安全座椅的接机</b></td></tr>
+          <tr><td>23:30</td><td>入住。顺手确认三件事：水乐园权益怎么核销（明天就要用）、儿童乐园/泳池开放时间、次日早餐时段</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="day">
+    <h3>D1 · 12/27（周日）｜你出海钓鱼 + 娘俩水乐园 + 椰梦长廊日落</h3>
+    <p class="lead">红树林离凤凰岛码头只有 10–15 分钟，你出海零长途；套餐里那一次水乐园正好交给老婆孩子，两个人的上午各得其乐，中午还能一起吃饭。</p>
+    <div class="only-v3">
+      <div class="only-main inlinenote main">
+        <b>当前：主方案。</b>你 08:15 出发去凤凰岛码头，09:00–13:00 拼船海钓；老婆带娃 09:30–11:30 玩水乐园。
+      </div>
+      <div class="only-a inlinenote a">
+        <b>当前：预案 A。</b>取消海钓，<b>全家一起用掉水乐园</b>（你也下水陪孩子）。08:30 早餐后直接进园区，09:30–11:30 玩水；下午照常椰梦长廊。
+      </div>
+      <div class="only-b inlinenote b">
+        <b>当前：预案 B。</b>不订船，全家水乐园 + 下午椰梦长廊。海钓改岸钓：亚龙湾 / 太阳湾礁石区，零成本、随时可撤，需自备装备并避开禁钓区。
+      </div>
+      <div class="only-c inlinenote c">
+        <b>当前：预案 C。</b>水乐园改到雨停后，或改玩室内儿童乐园、今日 X 书屋、1+X 影城；海钓是否照常看风浪，不看是否下雨。
+      </div>
+    </div>
+    <div class="only-v4">
+      <div class="only-main inlinenote main">
+        <b>当前：主方案。</b>你 08:15 出发去凤凰岛码头，09:00–13:00 拼船海钓；老婆带娃 09:30–11:30 玩水乐园。下午照常椰梦长廊日落。
+      </div>
+      <div class="only-a inlinenote a">
+        <b>当前：预案 A。</b>取消海钓，<b>全家一起用掉水乐园</b>（你也下水陪孩子）。海钓<b>改到 12/28 上午</b>——红树林离凤凰岛码头只有 10–15 分钟，零长途。
+      </div>
+      <div class="only-b inlinenote b">
+        <b>当前：预案 B。</b>不订船，全家水乐园 + 下午椰梦长廊。海钓改岸钓：红树林附近三亚湾，或 12/30 在西岛礁石区，零成本、随时可撤，需自备装备并避开禁钓区。
+      </div>
+      <div class="only-c inlinenote c">
+        <b>当前：预案 C。</b>水乐园改到雨停后，或改玩室内儿童乐园、今日 X 书屋、1+X 影城；海钓是否照常看风浪，不看是否下雨。
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th style="width:120px">时间</th><th>你</th><th>老婆 + 女儿</th></tr></thead>
+        <tbody>
+          <tr><td>08:00</td><td>早餐</td><td>早餐</td></tr>
+          <tr><td>08:15</td><td><b>出发去凤凰岛码头</b>（约 10–15 分钟）</td><td>园区内慢玩</td></tr>
+          <tr><td>08:40</td><td>签到、穿救生衣、听安全说明</td><td>—</td></tr>
+          <tr><td>09:00–13:00</td><td><b>拼船近海海钓</b>（4 小时场，约 260 元/人）</td><td>09:30–11:30 <b>亚马逊丛林水上乐园</b>（用掉套餐权益）</td></tr>
+          <tr><td>13:40</td><td>回到酒店</td><td>11:45 午餐后自由活动</td></tr>
+          <tr><td>13:50</td><td colspan="2">一起午餐：园区商街（大粮仓 / 面莊汇），选有蒸蛋、面条、清淡菜的店</td></tr>
+          <tr><td>14:00–15:30</td><td colspan="2"><b>回房午睡</b>（比常规顺延 1 小时）</td></tr>
+          <tr><td>16:30–18:15</td><td colspan="2"><b>椰梦长廊</b>（步行/短车程）：沙滩挖沙、追浪花、看日落。三亚看日落最好的一段，免费</td></tr>
+          <tr><td>18:30</td><td colspan="2">晚餐：椰梦长廊沿线或园区商街。想吃海鲜去第一市场，<b>17:30 前到避高峰</b>；给孩子点清蒸鱼、白灼虾（剥壳）、炒饭、蒸蛋</td></tr>
+          <tr><td>19:30</td><td colspan="2">回酒店洗漱睡觉</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="box">
+        <h4>订票要点</h4>
+        <ul>
+          <li>首选<b>凤凰岛【拼船】4 小时近海海钓艇，约 260 元/人</b>；想早回可订 3 小时场（09:00–12:00），12:30 就能回酒店，午睡不用顺延</li>
+          <li>备选码头：鸿洲国际游艇会（吉阳区榆亚大道 2 号，红树林出发约 20–25 分钟），45 尺专业游钓艇拼船 09:00 开航约 248 元/人</li>
+          <li><b>早档 09:00–12:00 是海钓最佳时段</b>：气温凉爽、空气清新，鱼口更好</li>
+          <li>订<b>可退改</b>产品，前一天看风浪预报再决定</li>
+          <li>提前半小时吃晕船药；长袖、帽子、偏光镜；问清是否含鱼竿、鱼饵、探鱼器、救生衣</li>
+          <li><b>只买 1 个成人位</b>。不带 2 岁半上船：快艇颠簸，多数船对幼童有年龄或占位限制</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>合规红线</h4>
+        <ul>
+          <li>《海南自由贸易港休闲渔业促进规定》<b>2026/12/1 起施行</b>：休闲垂钓<b>无需办捕捞许可证</b>，但须在划定水域和时段内用合规钓具</li>
+          <li>不得钓国家重点保护水生野生动物，不得使用破坏生态的饵料、药剂或集鱼工具</li>
+          <li>12 月不在伏季休渔期（2026 年休渔为 5/1 12:00–8/16 12:00），可正常垂钓</li>
+          <li><b>必须订有资质的正规休闲渔船或游艇</b>，不要找渔船私下带人</li>
+          <li>严禁在三亚珊瑚礁国家级自然保护区核心区抛锚垂钓；严禁捕捞留存苏眉鱼、海龟、砗磲、花鳗鲡</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <strong>水乐园提醒。</strong>2 岁半基本只能玩浅水区，需成人全程陪同；<strong>泳衣多带一套</strong>，玩完直接回房洗澡。<br>
+      <strong>可砍项。</strong>晚上海鲜大餐——孩子累就在园区商街解决晚餐，早回房。
+    </div>
+  </div>
+
+  <div class="only-v3">
+  <div class="day">
+    <h3>D2 · 12/28（周一）｜海棠湾亲子日：水族馆 + 免税 + 不夜城</h3>
+    <p class="lead">全程唯一需要长途的一天（红树林 → 海棠湾约 50–60 分钟）。三个点彼此车程 5–15 分钟，一次跑完不折返。</p>
+    <div class="only-c inlinenote c">
+      <b>当前：预案 C。</b>水族馆、免税城都是室内，雨天反而更合适，这天照常执行。
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">07:50</td><td>早餐，<b>08:20 出发</b></td></tr>
+          <tr><td>10:00–12:00</td><td><b>亚特兰蒂斯 · 失落的空间水族馆</b>（室内恒温不晒）。卡 10:00 开门进，赶上 <b>10:15 喂食表演</b>、<b>10:45 触摸池</b>（摸海星、海参）</td></tr>
+          <tr><td>12:15</td><td>午餐：亚特兰蒂斯内餐厅或海昌不夜城餐饮街，选儿童餐/意面/蒸蛋</td></tr>
+          <tr><td>13:30–15:00</td><td><b>午睡</b>：推车睡或回车里躺，别拖时间</td></tr>
+          <tr><td>15:00–16:30</td><td><b>三亚国际免税城</b>（妈妈主逛）。需年满 18 周岁 + 身份证 + 离岛机票信息，年度额度 10 万元，化妆品单次 30 件。爸爸带孩子在儿童区或户外沙滩</td></tr>
+          <tr><td>16:45–19:00</td><td><b>海昌梦幻海洋不夜城</b>：免费入园。只玩低龄项目：旋转木马、儿童驾校、桑巴小精灵（单项约 18.8 元，或 68 元不限次；1 米以下免费）。不排过山车和摩天轮</td></tr>
+          <tr><td>19:15</td><td>返程回红树林，约 60 分钟，孩子大概率车上睡着</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>可砍项。</strong>免税城、不夜城。水族馆是当天核心。</div>
+  </div>
+
+  <div class="day">
+    <h3>D3 · 12/29（周二）｜退房换住日 → 亚龙湾</h3>
+    <p class="lead">不排早出发项目。上午在熟悉的地方收尾，下午转移。</p>
+    <div class="tablewrap">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">08:30</td><td>早餐，慢慢收拾行李</td></tr>
+          <tr><td>09:30–11:00</td><td><b>酒店最后玩一轮</b>：儿童乐园 / 泳池 / 今日 X 书屋。不安排外出付费项目</td></tr>
+          <tr><td>11:30</td><td>午餐（园区商街），别吃太撑</td></tr>
+          <tr><td>12:00</td><td><b>退房</b>，行李上车（如需延迟退房，入住时问过前台）</td></tr>
+          <tr><td>13:00–13:45</td><td><b>转移亚龙湾</b>，约 40 分钟</td></tr>
+          <tr><td>14:00–15:30</td><td>入住或寄存行李后<b>午睡</b>（房间没好就在大堂/泳池边歇）</td></tr>
+          <tr><td>16:00–18:00</td><td><b>亚龙湾沙滩</b>玩沙踩水。约 7 公里细白沙、公共海滩免费；<b>只在浮标内活动，红旗是禁令不是提醒</b>，这段海岸有离岸流</td></tr>
+          <tr><td>18:30</td><td>晚餐，早回住处</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="day">
+    <h3>D4 · 12/30（周三）｜太阳湾赶海 + 亚龙湾沙滩</h3>
+    <p class="lead">当天干潮约 10:50（推算值），<b>退潮前 1 小时到达最佳</b>，即 09:00 前后下滩。太阳湾就在亚龙湾深处，车程约 8–10 分钟；导航"太阳湾柏悦酒店"，<b>从左侧小路步行约 5 分钟到礁石滩</b>，公共海滩免费。礁石区退潮后能观察到寄居蟹、海星、弹涂鱼、海参、宝螺。</p>
+    <div class="only-main inlinenote main">
+      <b>当前：主方案。</b>08:40 出发去太阳湾，09:00–11:00 赶海，11:20 回酒店冲洗。
+    </div>
+    <div class="only-a inlinenote a">
+      <b>当前：预案 A。</b>这天改为<b>你去钓鱼</b>：亚龙湾 → 凤凰岛码头约 45–50 分钟，需 <b>07:30 出发</b>、08:20 到、09:00 开航、13:00 返航。下午补觉 + 沙滩。赶海顺延到 12/31 上午。
+    </div>
+    <div class="only-b inlinenote b">
+      <b>当前：预案 B。</b>照常太阳湾赶海。礁石滩不受风浪影响，但<b>浪大时不下礁石区</b>，只在沙滩玩沙。
+    </div>
+    <div class="only-c inlinenote c">
+      <b>当前：预案 C。</b>取消赶海，改酒店泳池 / 书屋 / 影城，或临时补一趟免税城。
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">08:00</td><td>早餐</td></tr>
+          <tr><td>08:40</td><td><b>出发去太阳湾</b>（约 8–10 分钟），停柏悦酒店停车场</td></tr>
+          <tr><td>09:00–11:00</td><td><b>赶海</b>：礁石滩翻石头、找寄居蟹和小螃蟹。<b>干潮约 10:50，10:30 前后收获最好</b></td></tr>
+          <tr><td>11:20</td><td>回酒店冲洗换衣</td></tr>
+          <tr><td>11:45</td><td>午餐</td></tr>
+          <tr><td>12:30–15:00</td><td><b>午睡</b></td></tr>
+          <tr><td>15:30–18:00</td><td><b>亚龙湾沙滩</b>玩沙 / 酒店泳池；或沿太阳湾路开一段山海公路看景</td></tr>
+          <tr><td>18:30</td><td>晚餐，早回住处</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn" style="margin-top:12px">
+      <strong>⚠️ 太阳湾路管制（2026/7/13 起）。</strong>受 2026 年第 10 号台风"美莎克"影响，太阳湾路边坡塌方，公安交管部门对该路段实施<b>全段临时交通管制</b>：除抢险、应急、沿线居民和酒店住客车辆外，其他社会车辆和行人禁止进入，<b>终点沙滩同步暂停对游客开放</b>。11 月 7 日官方答复称路面主体施工已完成、正在做锚杆加固收尾，开放时间以交警通告为准。<br>
+      <b>出发前 3 天必须复核</b>：如果 12/30 仍管制，这天的赶海要改地点（v4 的西岛赶海不受此影响；或改去小东海礁石滩）。
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="box">
+        <h4>赶海装备</h4>
+        <ul>
+          <li><b>防滑涉水鞋</b>（礁石区必备，别穿拖鞋）</li>
+          <li>小桶、小铲、棉线手套（孩子翻石头不划手）</li>
+          <li>换洗衣物一套、毛巾</li>
+          <li>防晒衣、帽子、防晒霜</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>生态红线（重要）</h4>
+        <ul>
+          <li>2026 年新版《三亚市海洋生态保护条例》<b>禁止带走活体珊瑚、海星、海胆</b>，只能拍照、观察后放归</li>
+          <li>这次赶海是"观察式"玩法，不是捡战利品</li>
+          <li><b>翻过的石头记得放回原位</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="day">
+    <h3>D5 · 12/31（周四）｜返程日</h3>
+    <p class="lead">亚龙湾 → 凤凰机场约 40 分钟 / 32 公里。14:45 出发 = 40 分钟车程 + 2.5 小时机场缓冲。</p>
+    <div class="only-a inlinenote a">
+      <b>当前：预案 A。</b>这天上午改为<b>赶海</b>：干潮约 11:30，09:30–11:30 下滩，12:00 回酒店洗澡吃饭，14:45 出发，缓冲约 2.5 小时。<b>返程日节奏偏紧，注意别超时。</b>
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">08:30</td><td>早餐，收拾行李</td></tr>
+          <tr><td>09:00–11:00</td><td><b>亚龙湾沙滩最后一次玩沙</b> / 酒店泳池。<b>不跑远</b></td></tr>
+          <tr><td>11:15</td><td>午餐清淡为主，避免孩子路上肠胃不适</td></tr>
+          <tr><td>12:00–14:00</td><td>午睡（让孩子在飞机上能安静）</td></tr>
+          <tr><td><b>14:45</b></td><td><b>退房出发</b>，打车约 90–120 元</td></tr>
+          <tr><td>15:25</td><td>到凤凰机场 T1。免税品若在隔离区提货，先提货再安检；带孩子上厕所、补水、换衣</td></tr>
+          <tr><td>18:00</td><td>GJ8256 起飞</td></tr>
+          <tr><td>20:45</td><td>抵达杭州</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>年末 + 节假日，返程日路上车多，宁可早到机场。</strong></div>
+  </div>
+  </div><!-- /only-v3 -->
+
+  <div class="only-v4">
+
+  <div class="day">
+    <h3>D2 · 12/28（周一）｜三亚湾慢日：天涯小镇 + 橘子海日落</h3>
+    <p class="lead">老婆不去水族馆和免税店，这天就彻底放慢：<b>不早起、不跑长途</b>（原来去海棠湾要 08:20 出发跑 60 分钟）。上午在红树林玩，下午去机场西边的天涯小镇——五条蓝白巷子条条通海，沙滩能挖沙，12 月底日落约 <b>18:14</b>。</p>
+    <div class="only-a inlinenote a">
+      <b>当前：预案 A。</b>这天上午<b>改为你去钓鱼</b>：红树林离凤凰岛码头只有 10–15 分钟，08:15 出发、08:40 到、09:00 开航、13:00 返航，零长途。老婆带娃在园区玩（儿童乐园 / 泳池 / 书屋）。下午午睡后照常去天涯小镇，时间压到 15:30–18:15。
+    </div>
+    <div class="only-c inlinenote c">
+      <b>当前：预案 C。</b>天涯小镇是户外巷子，雨天不好拍也不好玩 → 改红树林室内：儿童乐园、今日 X 书屋、1+X 影城；或改去<b>鹿回头风景区</b>（免费、需预约，观光车往返 28 元，观海亭有遮挡）。
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">08:30</td><td>早餐，<b>不设闹钟</b>，睡到自然醒</td></tr>
+          <tr><td>09:30–11:00</td><td><b>红树林园区慢玩</b>：儿童乐园 / 泳池 / 今日 X 书屋；孩子想补觉就补</td></tr>
+          <tr><td>11:30</td><td>午餐：园区商街（大粮仓 / 面莊汇），给孩子点蒸蛋、面条、清淡菜</td></tr>
+          <tr><td>12:30–14:30</td><td><b>午睡</b>（比常规多睡半小时，这天不赶时间）</td></tr>
+          <tr><td>15:00</td><td>出发去天涯小镇（马岭社区），约 35 分钟 / 20 公里。<b>导航「天涯小镇马岭社区」</b>，镇内不让开车，停外围停车场（5 元/小时）后步行进村</td></tr>
+          <tr><td>15:40–18:15</td><td><b>天涯小镇</b>：黄龙街（主入口彩绘墙、"海里里咖啡"方形海景窗）→ 黑龙街（彩虹阶梯直通沙滩）→ 红龙街（看日落首选 + 多国语言爱墙）。孩子可以在沙滩挖沙、追浪</td></tr>
+          <tr><td>18:14</td><td><b>橘子海日落</b>。随便找条巷子走到海边就是机位，不用抢</td></tr>
+          <tr><td>18:30</td><td>晚餐：天涯小镇本地小吃——港门粉、炸虾饼（约 5 元/个）、清补凉、香草鸭 / 簸箕海鲜饭，人均 30–70</td></tr>
+          <tr><td>19:30</td><td>返程，约 35 分钟，20:05 前后回酒店</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <strong>这天可砍项：天涯小镇本身。</strong>孩子累了就在红树林玩水，晚上去椰梦长廊散步也够了。
+    </div>
+
+    <h4 style="margin:18px 0 8px;font-size:15px;color:var(--sea-deep)">12/28 四个选项优劣对比（跟老婆商量着选）</h4>
+    <p style="margin:0 0 10px;font-size:13px;color:var(--ink-soft)">前提：12/28 是你们在红树林的<b>最后一晚</b>（12/29 退房上岛），也是全家完整的一天。<b>2 岁半孩子的体力要留给后两天西岛</b>。日落 18:14。</p>
+    <div class="tablewrap" style="margin-top:0">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th style="width:92px">对比项</th>
+            <th class="best">① 天涯小镇慢日<span class="rec">推荐</span></th>
+            <th>② 上午加南山海上观音</th>
+            <th>③ 鹿回头</th>
+            <th>④ 第一市场 + 椰梦长廊</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>怎么玩</td>
+            <td class="best">睡到自然醒 → 上午红树林玩 → 下午马岭蓝白渔村，五条巷子尽头都是海 → 18:14 橘子海日落</td>
+            <td>上午南山（观音像 + 抱佛脚 + 南山寺）→ 下午回三亚湾</td>
+            <td>下午出发，登高看三亚湾全景 + 凤凰岛夜景</td>
+            <td>中午第一市场吃海鲜加工 → 下午椰梦长廊散步看日落</td>
+          </tr>
+          <tr>
+            <td>车程</td>
+            <td class="best">单程约 20–25 分钟</td>
+            <td>单程 22.6 公里 / 22–32 分钟</td>
+            <td>单程约 40–50 分钟（要穿市区到小东海）</td>
+            <td>单程约 15 分钟</td>
+          </tr>
+          <tr>
+            <td>花费</td>
+            <td class="best"><span class="ok">免费</span>（咖啡小吃自付）</td>
+            <td>旺季 129 元 ×2 + 观光车 30 元 ×2 ≈ <b>318 元</b>（1.2 米以下免票）</td>
+            <td><span class="ok">门票免费</span>；观光车 32.8 元/人可选</td>
+            <td>免费（海鲜自付）</td>
+          </tr>
+          <tr>
+            <td>优点</td>
+            <td class="best">零长途、日落最好看、免费、巷子好推车、离红树林近随时能回房睡觉；2 岁半最舒服的节奏</td>
+            <td>世界最高 108 米海上观音，祈福有仪式感；孩子免票；景区观光车随上随下</td>
+            <td>完全免费，三亚湾 + 凤凰岛夜景一次看全；不用晒</td>
+            <td>吃得好（海鲜加工）、离酒店最近、椰梦长廊就在红树林门口</td>
+          </tr>
+          <tr>
+            <td>缺点</td>
+            <td class="best">商业化明显，咖啡村消费偏高；停车位紧张；巷子窄，婴儿车要收着推</td>
+            <td><span class="no">园区 34.7 平方公里，全程约 1.5 万步</span>；17:00 停止入园、抱佛脚要排队；2 岁半大概率走不完要抱，下午直接废掉</td>
+            <td>要爬台阶（虽有观光车）；<span class="no">最费腿</span>；离红树林最远，娃路上容易睡着闹情绪</td>
+            <td>海鲜市场<span class="no">腥味重、人多嘈杂</span>，2 岁半容易不适；日落只能看个尾巴；行程偏"吃"不偏"玩"</td>
+          </tr>
+          <tr>
+            <td>对 12/29<br>上岛的影响</td>
+            <td class="best"><span class="ok">几乎不耗体力</span></td>
+            <td><span class="no">孩子当天会累瘫，第二天上岛状态差</span></td>
+            <td><span class="no">晚上回酒店晚，第二天要早起赶船</span></td>
+            <td>中性</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <strong>建议走 ①。</strong>如果嫂子还想有点"内容"，折中方案是 <b>① + 上午顺路逛天涯海角</b>（同一方向，免费预约、离天涯小镇仅几分钟车程），但<b>别再加南山</b>——南山值得单独占一整天，塞进 12/28 会把两天都毁掉。<br>
+      另外提醒：<b>12/27 上午你钓鱼那天老婆孩子已经用水乐园，12/28 上午就真的别再安排任何景点</b>——连续两天早起折腾，2 岁半会崩。
+    </div>
+    <div class="warn">
+      <strong>避坑。</strong>天涯小镇是原住民村子，别闯私人住宅拍照；网红咖啡店价格偏高，想吃便宜的找本地阿婆的清补凉小摊；石板路凹凸，推车不好推，带轻便伞车或背带。
+    </div>
+  </div>
+
+  <div class="day">
+    <h3>D3 · 12/29（周二）｜退房 → 上西岛（住渔村民宿）</h3>
+    <p class="lead">红树林 → 肖旗港码头约 15.5 公里 / 27–29 分钟，船程 15–20 分钟，滚动发班。<span class="tag key">⚠️ 2026/12/11 起冬季码头升降桥维保，登/离岛码头临时改到夏季码头，预计持续到 12/31</span>——正好覆盖你的行程，以现场指引为准。</p>
+    <div class="only-c inlinenote c">
+      <b>当前：预案 C。</b>下雨不影响上岛，渔村有雨棚和半室内点位，照常执行。
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">08:30</td><td>早餐，慢慢收拾行李。<b>把后两晚要用的东西单独装一个包</b>（岛上石板路拖箱子不方便）</td></tr>
+          <tr><td>09:30–11:00</td><td><b>酒店最后玩一轮</b>：儿童乐园 / 泳池 / 今日 X 书屋。不安排外出付费项目</td></tr>
+          <tr><td>11:30</td><td>午餐（园区商街），别吃太撑</td></tr>
+          <tr><td>12:00</td><td><b>退房</b>，行李上车（如需延迟退房，入住时问过前台）</td></tr>
+          <tr><td>12:30</td><td>出发，约 30 分钟到肖旗港码头（免费停车场）</td></tr>
+          <tr><td>13:00</td><td>检票登船。<b>线上购票需提前 1 小时</b>（网上 90–95 元，现场 98 元）；船程 15–20 分钟</td></tr>
+          <tr><td>13:30</td><td>上岛，<b>民宿接船</b>（订房时确认免费码头接送，很多民宿都有）</td></tr>
+          <tr><td>14:00–15:30</td><td>入住后<b>午睡</b></td></tr>
+          <tr><td>16:00–18:00</td><td><b>渔村漫步</b>：百年珊瑚石老屋、爱心墙、海上书房（旧渔船改造的书屋）、女民兵展览馆、椰树大道。岛上石板路多，<b>建议轻便伞车或背带</b></td></tr>
+          <tr><td>18:15</td><td><b>牛王岭看日落</b>（日落约 18:15）。牛王岭在景区侧，<b>禁电动车，只能坐观光车</b>（约 35 元/人可到牛王路），末班观光车时间现场确认</td></tr>
+          <tr><td>18:50</td><td>晚餐：渔村海鲜加工 / 椰子鸡。下午四点半渔船回港时码头有渔市，可以买了让民宿加工（收几十元加工费）</td></tr>
+          <tr><td>19:40</td><td>回民宿，早睡</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 style="margin:20px 0 8px;font-size:15px;color:var(--sea-deep)">西岛民宿候选清单（按「可免费取消 + 亲子房 + 码头接送 + 能借赶海工具」筛选）</h4>
+    <p style="margin:0 0 10px;font-size:13px;color:var(--ink-soft)">价格是平台<b>起价</b>（最低档房型）。<b>12/29–12/31 是跨年旺季，实际会更高</b>，且 12/31 是跨年夜，房源可能紧张——建议尽早锁房。检索日期 2026-12-14。</p>
+    <div class="tablewrap" style="margin-top:0">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th style="width:170px">民宿</th>
+            <th style="width:110px">评分 / 点评</th>
+            <th style="width:78px">起价</th>
+            <th>亲子房型</th>
+            <th style="width:92px">码头接送</th>
+            <th style="width:92px">赶海工具</th>
+            <th style="width:88px">免费取消</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>树下·萨瓦呢 CAHWAM 海景民宿<br><span style="font-weight:400;color:var(--ink-soft)">西岛社区东横一巷 10 号</span><span class="rec">首选</span></td>
+            <td>4.8 / 1009 条</td>
+            <td>约 732 元</td>
+            <td>海盗船 loft 亲子套房（<b>带滑梯</b>）、人鱼公主亲子套房、海洋 Loft 亲子套房；配儿童浴袍 / 拖鞋 / 牙刷 / 婴儿推车</td>
+            <td><span class="ok">免费接送</span> + 行李搬运</td>
+            <td><span class="ok">免费</span>赶海 + 挖沙工具 + 雨衣</td>
+            <td>需在订单页确认</td>
+          </tr>
+          <tr>
+            <td>欢喜乐橙·Y2K 泳池海畔度假民宿<br><span style="font-weight:400;color:var(--ink-soft)">西岛社区西岛西路 3 号</span><span class="rec">备选</span></td>
+            <td>4.7 / 830 条</td>
+            <td>约 228–336 元</td>
+            <td>Disney 亲子三床套房、宇航员榻榻米亲子房</td>
+            <td><span class="ok">接站免费</span>，管家到村口接</td>
+            <td><span class="ok">免费</span>小桶 / 小铲 / 刨沙耙 / 手电筒</td>
+            <td>需确认</td>
+          </tr>
+          <tr>
+            <td>尘外凡捨·中古风设计师庭院<br><span style="font-weight:400;color:var(--ink-soft)">西岛社区西岛东路 37 号</span></td>
+            <td>4.7 / 281 条</td>
+            <td>约 264 元</td>
+            <td>凡舍·庭院亲子房、半夏·庭院三人房、四人家庭房</td>
+            <td><span class="ok">下船即接</span></td>
+            <td><span class="ok">提供</span> + 组织赶海活动 + 贝壳相框 DIY</td>
+            <td>需确认</td>
+          </tr>
+          <tr>
+            <td>Design·海拾泳池影音度假民宿<br><span style="font-weight:400;color:var(--ink-soft)">西岛社区新村路 26 号</span></td>
+            <td>4.9 / —</td>
+            <td>约 276 元</td>
+            <td>阳台池景亲子房、花园泳池亲子房、全景奶油风亲子房</td>
+            <td>有岛上接送（未写明免费）</td>
+            <td>未明确</td>
+            <td>需确认</td>
+          </tr>
+          <tr>
+            <td>壹岛壹海·Arcadia 悬浮泳池民宿<br><span style="font-weight:400;color:var(--ink-soft)">西岛社区新村路 48 号</span></td>
+            <td>4.5 / 413 条</td>
+            <td>约 197 元</td>
+            <td>池畔影音亲子房、池景影音亲子房</td>
+            <td><span class="ok">码头接行李</span></td>
+            <td>未明确（有赶海攻略）</td>
+            <td>需确认</td>
+          </tr>
+          <tr>
+            <td>岛里民宿<br><span style="font-weight:400;color:var(--ink-soft)">西岛社区新村路 8 号</span></td>
+            <td>4.9 / 125 条</td>
+            <td>—</td>
+            <td>无专门亲子房（老板夫妻热情，有洗衣机）</td>
+            <td><span class="ok">老板亲自接</span></td>
+            <td>赶海方便</td>
+            <td>需确认</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="box">
+        <h4>为什么首选「树下·萨瓦呢」</h4>
+        <ul>
+          <li>你的四个条件<b>全部命中且都有住客实证</b>：免费赶海工具、免费码头接送、免费小电驴环岛、免费雨衣、免费泳池、免费早餐，晚上还有贝壳冰箱贴 DIY（2 岁半会玩得很开心）</li>
+          <li>位置<b>出门几十秒到沙滩</b>，门口就是"孤独的树"打卡点，<b>离赶海礁石区走路就到</b>——对你们两次赶海（12/30 干潮约 10:50、12/31 约 11:30）是决定性优势</li>
+          <li>1009 条点评里"适合带娃"被提及 137 次</li>
+          <li><b>但有三个硬伤，订前必须电话确认</b>：
+            <br>① <span class="no">所有房型均不可加床、不可加婴儿床</span>（平台政策页写死）——想要围栏 / 婴儿床这家给不了
+            <br>② 全店只有 <b>10 间房</b>，亲子套房就那几间，跨年档期要尽早锁
+            <br>③ 有 2 条差评提到"房间空间采光与描述有差异""套房泳池设施不如预期" → <b>别选最低档房型</b></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>备选「欢喜乐橙」的理由 + 订房必问四件事</h4>
+        <ul>
+          <li>萨瓦呢亲子套房订不到或超预算时的最优替代：<b>离码头步行 5 分钟、就在渔村美食街路口、走 3 分钟到沙滩</b>，赶海工具和小电驴都免费，还有<b>洗衣房带烘干机</b>（带娃刚需）</li>
+          <li>起价只要 228–336 元，性价比明显更高。缺点是位于渔村最热闹处，夜里可能吵；房型是三床套房 / 榻榻米，不是主题滑梯房</li>
+        </ul>
+        <h4 style="margin-top:12px">订房时必须问清（每家都要问）</h4>
+        <ul>
+          <li><b>免费取消的截止时间</b>——平台上常是入住前 1 天或 3 天截止，跨年旺季很多特价房直接不可退。<b>停航风险下，这一条比价格重要</b></li>
+          <li><b>能否提供婴儿床 / 床围栏</b>（萨瓦呢已确定不行）</li>
+          <li><b>12/31 退房后能否寄存行李到 13:45 离岛</b>，以及能否借淋浴间冲一下（赶海完要洗澡）</li>
+          <li><b>12/31 离岛船班</b>：确认末班时间，并打景区电话 <b>0898-88910888</b> 核实行李托运和冬季码头临时调整</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="box">
+        <h4>西岛门票与船班（务必看）</h4>
+        <ul>
+          <li>门船票：<b>成人 95–98 元</b>（网上提前 1 小时买 90–95 元，现场 98 元）；<b>1.2 米以下或 6 周岁以下儿童免费</b> → 女儿免费，但要带户口本证明年龄；学生/老人 49 元</li>
+          <li>开放 08:00–17:30；<b>住岛游客最迟 17:30 登岛</b>；<b>平日离岛末班船 19:00</b></li>
+          <li><b>12/11–12/31 登/离岛改到夏季码头</b>（冬季码头升降桥维保）；客船受海况影响随时调整停靠码头，以现场指引为准</li>
+          <li>景区电话 <b>0898-88910888</b>，出发前 3 天和前 1 天各确认一次</li>
+          <li>岛内交通：观光车约 35 元/人（能到牛王路）；渔村内可租电动车 30–50 元/天；<b>牛王岭、乌龟滩属景区，禁电动车</b></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>住岛的真实代价（订房前想清楚）</h4>
+        <ul>
+          <li>岛上<b>没有度假酒店，只有渔村民宿</b>，约 200–400 元/晚。房间普遍偏小、多数<b>不可加床 / 没有婴儿床</b>、部分无电梯、个别卫生一般（有评论提到蟑螂）</li>
+          <li>优势也很实在：出门即沙滩、<b>退潮前 1 小时出门就能赶海</b>、民宿多半免费借赶海工具和儿童用品</li>
+          <li><b>订房前电话确认四件事</b>：①有没有婴儿床或床围栏 ②码头免费接送 ③能否免费取消（防停航）④空调热水和隔音</li>
+          <li>岛上<b>没有大医院</b>，最近的三亚市人民医院 / 解放军 425 医院在市区；孩子发烧等紧急情况要离岛就医</li>
+          <li>带 2 岁半孩子<b>不要骑电动车</b>，用观光车、民宿接驳或步行</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="day">
+    <h3>D4 · 12/30（周三）｜西岛赶海（主赶海日）</h3>
+    <p class="lead">当天干潮约 <b>10:50</b>（推算值，须出发前 3 天复核），<b>退潮前 1 小时到最佳</b>。住在岛上最大的好处就是不用早起赶路。赶海点：<b>渔村外侧礁石滩</b>（步行可达，最适合带孩子）、<b>牛王岭礁石滩</b>（景区侧，要坐观光车）。<span class="tag key">⚠️ 乌龟滩栈道自 2026/10/9 起暂停保养、恢复时间待定，别把它当主力</span></p>
+    <div class="only-main inlinenote main">
+      <b>当前：主方案。</b>08:50 出门，09:00–11:00 赶海，11:20 回民宿冲洗。
+    </div>
+    <div class="only-a inlinenote a">
+      <b>当前：预案 A。</b>照常赶海（海钓已在 12/28 完成）。
+    </div>
+    <div class="only-b inlinenote b">
+      <b>当前：预案 B。</b>照常赶海。<b>礁石滩不受风浪影响</b>，但浪大时不下水、只在沙滩玩沙。
+    </div>
+    <div class="only-c inlinenote c">
+      <b>当前：预案 C。</b>取消赶海，改逛半室内点位：百年珊瑚老屋、海上书房、女民兵展览馆、西岛文创馆；或泡民宿泳池。
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">08:00</td><td>早餐（民宿，或渔村早餐店的抱罗粉、海鲜粥）</td></tr>
+          <tr><td>08:50</td><td>出门。<b>渔村外侧礁石滩步行可达</b>；牛王岭礁石滩要坐观光车（约 35 元/人）</td></tr>
+          <tr><td>09:00–11:00</td><td><b>赶海</b>：翻石头找寄居蟹、小螃蟹、海螺、花蛤。<b>干潮约 10:50，10:30 前后收获最好</b>。民宿一般免费借工具（小桶、夹子、手套、小网兜、手电筒）</td></tr>
+          <tr><td>11:20</td><td>回民宿冲洗换衣</td></tr>
+          <tr><td>11:45</td><td>午餐：渔村小吃（海鲜粉、虾饼、清补凉），或让民宿加工买来的海鲜</td></tr>
+          <tr><td>12:30–15:00</td><td><b>午睡</b></td></tr>
+          <tr><td>15:30–18:00</td><td>沙滩玩沙 / 民宿泳池 / 沿临海路慢慢逛。<b>不要骑电动车带娃</b>，步行或坐观光车</td></tr>
+          <tr><td>18:15</td><td>牛王岭或渔村码头看日落</td></tr>
+          <tr><td>18:50</td><td>晚餐</td></tr>
+          <tr><td>19:40</td><td><b>当晚务必查 12/31 的船班与风浪预报</b>（见「停航预案」）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="box">
+        <h4>赶海装备</h4>
+        <ul>
+          <li><b>防滑涉水鞋</b>（礁石区必备，别穿拖鞋；礁石上有海蛎壳，容易划脚）</li>
+          <li>小桶、小铲、棉线手套（孩子翻石头不划手）——民宿多半免费借，自带更稳</li>
+          <li>换洗衣物一套、毛巾、密封袋装湿衣</li>
+          <li>防晒衣、帽子、防晒霜（海岛紫外线强，2 小时补涂）</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>生态红线（西岛更严）</h4>
+        <ul>
+          <li>西岛是<b>珊瑚岛</b>，周边属三亚珊瑚礁国家级自然保护区范围</li>
+          <li>2026 年新版《三亚市海洋生态保护条例》<b>禁止带走活体珊瑚、海星、海胆</b>，只能拍照、观察后放归</li>
+          <li>这次赶海是"观察式"玩法，不是捡战利品；<b>翻过的石头记得放回原位</b></li>
+          <li><b>6 岁以下不建议下礁石区</b>：让孩子在浅滩和沙地玩，礁石区大人探路</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="day">
+    <h3>D5 · 12/31（周四）｜上午再赶一次海 → 13:45 离岛 → 返程</h3>
+    <p class="lead">肖旗港 → 凤凰机场只有约 <b>6.4 公里 / 15–17 分钟</b>，比从亚龙湾走（32 公里 / 40 分钟）近得多，但多了一道船。<b>13:45 离岛 = 船 20 分钟 + 打车 20 分钟 + 机场缓冲约 3.5 小时</b>。当日干潮约 <b>11:30</b>（推算值），上午还能再赶一次海。</p>
+    <div class="only-a inlinenote a">
+      <b>当前：预案 A。</b>照常（海钓已在 12/28 完成）。
+    </div>
+    <div class="only-b inlinenote b">
+      <b>当前：预案 B。</b>照常。<b>但风浪大可能影响离岛</b> → 见「停航预案」，必要时 12/30 傍晚就提前离岛。
+    </div>
+    <div class="only-c inlinenote c">
+      <b>当前：预案 C。</b>下雨取消赶海，改室内点位或沙滩玩沙，离岛时间不变。
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <tbody>
+          <tr><td style="width:120px">08:00</td><td>早餐，收拾行李（<b>前一晚先收好</b>，早上不用翻箱倒柜）</td></tr>
+          <tr><td>09:00–11:00</td><td><b>第二次赶海</b>（干潮约 11:30）或纯沙滩玩沙。不想赶就让孩子挖沙，开心就行</td></tr>
+          <tr><td>11:00</td><td>回民宿冲洗换衣</td></tr>
+          <tr><td>11:30</td><td>午餐，清淡为主，避免孩子路上肠胃不适</td></tr>
+          <tr><td>12:00–13:10</td><td><b>短午睡</b>（<b>13:15 必须叫醒</b>，别睡过）</td></tr>
+          <tr><td><b>13:45</b></td><td><b>退房离岛</b>。民宿送码头 → 船 15–20 分钟 → 14:05 到肖旗港</td></tr>
+          <tr><td>14:25</td><td>到凤凰机场 T1（打车约 20–30 元）。免税品若在隔离区提货，先提货再安检；带孩子上厕所、补水、换衣</td></tr>
+          <tr><td>18:00</td><td>GJ8256 起飞</td></tr>
+          <tr><td>20:45</td><td>抵达杭州</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <strong>硬底线：最迟 15:00 必须已经上船离岛。</strong>平日离岛末班船是 19:00，但年末客流大、海况随时变化，别去赌末班。<b>如果 12/30 晚预报 12/31 停航，就 12/30 傍晚提前离岛，住码头 / 机场附近一晚。</b>
+    </div>
+  </div>
+
+  </div><!-- /only-v4 -->
+
+  <div class="backbox only-v4">
+    <b>看完 v4 还是更倾向原来的安排？</b><br>
+    <span style="color:var(--ink-soft)">v4 和 v3 完全独立、互不影响——点下面按钮就能回到原方案（12/28 海棠湾水族馆 + 免税城、后两晚住亚龙湾、12/30 太阳湾赶海），所有内容都还在，随时可以再切回来。</span><br>
+    <label for="v3" class="lab">← 回到原方案 v3（亚龙湾）</label>
+  </div>
+
+  <div class="backbox only-v3">
+    <b>当前是原方案 v3。</b><br>
+    <span style="color:var(--ink-soft)">想看按老婆意见新做的优化版（12/28 不去水族馆和免税店、后两晚住西岛、赶海两次）？点下面按钮切过去，v3 的内容会完整保留。</span><br>
+    <label for="v4" class="lab">看优化版 v4（西岛）→</label>
+  </div>
+</section>
+
+<section>
+  <h2>票务与实时信息核对</h2>
+  <p style="font-size:13px;color:#4a6673;margin:0 0 12px">检索日期 2026-12-13 / 12-14。票价、船班、开放时间以景区及商家当日公示为准。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:150px">项目</th><th>核对结果</th><th style="width:230px">备注</th></tr></thead>
+      <tbody>
+        <tr><td>红树林度假世界</td><td>三亚天涯区凤凰路 155 号；木棉/椰林共享园区配套</td><td>城市景观房非海景；<span class="tag key">套餐含一次水乐园（已确认）</span></td></tr>
+        <tr><td>凤凰岛海钓</td><td><b>凤凰岛【拼船】4 小时近海海钓艇约 260 元/人</b>；3 小时豪华游艇拼船约 74 元（偏观光）</td><td>凤凰岛在三亚湾路，红树林出发约 10–15 分钟；早档 09:00–12:00 最适合海钓</td></tr>
+        <tr><td>鸿洲国际游艇会</td><td>吉阳区榆亚大道 2 号；90 英尺专业近海海钓拼船 4 小时约 488 元；45 尺专业游钓艇拼船 09:00 开航约 248 元</td><td>红树林出发约 20–25 分钟；备选码头</td></tr>
+        <tr><td>潮汐（三亚港）</td><td><b>全日潮型，白天仅一次低潮，干潮逐日推迟约 40 分钟</b>：12/27 08:50（0.2 m，最低）→ 12/28 09:32（0.3 m）→ 12/29 约 10:10 → 12/30 约 10:50 → 12/31 约 11:30</td><td>12/27、12/28 为实测预报；<span class="tag est">12/29–12/31 为推算值，须出发前 3 天复核</span></td></tr>
+        <tr><td>太阳湾</td><td>亚龙湾深处，太阳湾路尽头；公共海滩免费，部分酒店私滩仅限住客；导航"太阳湾柏悦酒店"，左侧小路步行约 5 分钟到礁石滩</td><td><span class="tag key">⚠️ 2026/7/13 起太阳湾路全段临时交通管制</span>（台风"美莎克"致边坡塌方，仅抢险、应急、沿线居民及酒店住客车辆可进，沙滩暂停对游客开放）；11/7 官方答复称路面主体施工已完成、正在锚杆加固收尾，开放时间以交警通告为准。<b>仅影响 v3 方案，出发前 3 天必须复核</b></td></tr>
+        <tr><td>亚龙湾沙滩</td><td>约 7 公里细白沙，公共海滩免费；市区/大东海打车约 30–40 分钟</td><td><b>只在浮标内活动，注意离岸流警示红旗</b></td></tr>
+        <tr><td>亚龙湾 → 凤凰机场</td><td>约 32 公里 / 40 分钟，打车约 90–120 元；机场巴士 1 号线 25 元、约 1 小时 10 分</td><td>v3 返程 14:45 出发，15:25 到机场</td></tr>
+        <tr><td>西岛门船票</td><td>门票 + 往返船票：<b>成人 95–98 元</b>（网上提前 1 小时购 90–95 元，现场 98 元）；<b>1.2 米以下或 6 周岁以下免费</b>；学生 / 老人 49 元</td><td>肖旗港码头；开放 08:00–17:30，滚动发班，船程 15–20 分钟；<b>住岛游客最迟 17:30 登岛，平日离岛末班船 19:00</b>；女儿免费但要带户口本</td></tr>
+        <tr><td>西岛码头调整</td><td><b>2026/12/11 起登 / 离岛码头由冬季码头调整至夏季码头</b>（冬季码头升降桥维保），预计持续至 12/31；上下岛客船受海况影响会随时调整停靠码头</td><td><span class="tag key">正好覆盖 12/29–12/31 行程</span>；景区电话 0898-88910888</td></tr>
+        <tr><td>乌龟滩栈道</td><td><b>2026/10/9 起暂停运营</b>（栈道月度保养），恢复时间待定，提示有效期至 2026/12/31</td><td>别当赶海主力，改用<b>渔村外侧礁石滩</b>（步行可达）或<b>牛王岭礁石滩</b>（要坐观光车）</td></tr>
+        <tr><td>西岛住宿</td><td>岛上<b>没有度假酒店，只有渔村民宿</b>，约 200–400 元/晚；多数不可加床 / 无婴儿床，房间偏小，个别卫生一般；民宿普遍提供码头接送、免费赶海工具、部分有儿童泳池和亲子房</td><td>优势：出门即沙滩，退潮前 1 小时出门就能赶海。订前电话确认婴儿床 / 围栏、码头接送、可免费取消</td></tr>
+        <tr><td>西岛赶海点</td><td>牛王岭礁石滩（景区侧，<b>禁电动车，只能坐观光车</b>约 35 元/人到牛王路）；渔村外侧礁石滩（步行可达）；下午四点半码头有渔市可买海鲜加工</td><td>住在岛上比从陆地早起赶路轻松得多；<b>6 岁以下不建议下礁石区</b></td></tr>
+        <tr><td>红树林 → 肖旗港</td><td>约 <b>15.5 公里 / 27–29 分钟</b>（地图路径规划）；码头有免费停车场</td><td>v4 的 12/29 上岛：12:30 出发，13:00 登船</td></tr>
+        <tr><td>肖旗港 → 凤凰机场</td><td>约 <b>6.4 公里 / 15–17 分钟</b>，打车约 20–30 元</td><td>v4 的 12/31 返程：13:45 离岛，14:25 到机场，比从亚龙湾走近得多</td></tr>
+        <tr><td>天涯小镇（马岭社区）</td><td><b>免费、全天开放</b>；五条"龙"街条条通海——黄龙街（主入口彩绘墙、"海里里咖啡"方形海景窗）、黑龙街（彩虹阶梯直通沙滩）、红龙街（看日落首选 + 多国语言爱墙）</td><td>距机场约 9 公里 / 15 分钟；红树林出发约 35 分钟 / 20 公里；镇内禁车，停外围停车场 5 元/小时；v4 的 12/28 用</td></tr>
+        <tr><td>鹿回头风景区</td><td><b>免费开放，需预约</b>；观光车往返 28 元；建议 17:30 后入场看日落 + 夜景；导航"鹿回头风景区 P3 停车场"离入口最近</td><td>v4 预案 C（下雨）或 12/28 的省力备选</td></tr>
+        <tr><td>日落时间</td><td>12/26 18:13 · 12/27 18:14 · 12/28 18:14 · 12/29 18:15 · 12/30 18:15 · 12/31 18:16</td><td>天涯小镇、牛王岭、椰梦长廊都按这个时间卡点</td></tr>
+        <tr><td>亚特兰蒂斯水族馆</td><td>开放 <b>10:00–19:00（18:30 停止入园）</b>；喂食 10:15/17:15、触摸池 10:45、人鱼之舞 11:00 起每小时</td><td>另有渠道写 10:00–21:00；票价 148–228 元不等；儿童口径冲突（0.9 米以下免票 vs 2–4 岁幼童票 99 元），以当日公示为准</td></tr>
+        <tr><td>海昌梦幻海洋不夜城</td><td><b>免费入园</b>，商铺约 10:00–23:00</td><td>小项目约 18.8 元，68 元不限次；1 米以下免费</td></tr>
+        <tr><td>离岛免税</td><td>年满 18 周岁 + 离岛机票 + 身份证；年度额度 10 万元，化妆品单次 30 件</td><td>提货含口岸隔离区提货、即购即提、邮寄等</td></tr>
+        <tr><td>休闲垂钓新规</td><td>《海南自由贸易港休闲渔业促进规定》<b>2026/12/1 起施行</b>；12 月不在伏季休渔期（5/1 12:00–8/16 12:00）</td><td>免捕捞许可证，但须在划定水域时段用合规钓具；必须订有资质船只</td></tr>
+        <tr><td>赶海生态红线</td><td>2026 年新版《三亚市海洋生态保护条例》禁止带走活体珊瑚、海星、海胆</td><td>观察后放归；翻过的石头放回原位</td></tr>
+        <tr><td>天气参考</td><td>12/26–12/31 预报约 26–32℃，多云/小雨，东北风 5–6 级</td><td>远期预报波动大，<b>出发前 3 天复看</b>，风浪直接影响能否出海</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>出发前准备清单</h2>
+  <div class="two">
+    <div class="box">
+      <h4>证件与票务</h4>
+      <ul>
+        <li>三人身份证 / <b>孩子户口本</b>（登机、西岛免票、免税购物都要用）</li>
+        <li>往返航班、前三晚红树林订单</li>
+        <li><span class="only-v3"><b>后两晚亚龙湾酒店订单（待订）</b></span><span class="only-v4"><b>后两晚西岛民宿订单（待订，务必订可免费取消）</b></span></li>
+        <li>确认红树林套餐水乐园的核销方式与开放时间</li>
+        <li><b>12/27 拼船海钓票（订可退改产品）</b></li>
+        <li class="only-v4"><b>西岛门船票</b>（网上提前 1 小时买更便宜；现场 98 元）</li>
+        <li>儿童安全座椅（或预约接机时确认）</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>钓鱼与赶海装备</h4>
+      <ul>
+        <li><b>防滑涉水鞋</b>（礁石区必备，别穿拖鞋）</li>
+        <li>小桶、小铲、棉线手套</li>
+        <li>晕船药（提前半小时服）、长袖防晒衣、帽子、偏光镜</li>
+        <li><b>泳衣 ×2</b>（12/27 水乐园用）</li>
+        <li>速干换洗衣物 ×3/天、沙滩鞋、密封袋（装湿衣）</li>
+        <li class="only-v4">西岛民宿多半<b>免费借赶海工具</b>，但涉水鞋最好自带（尺码不合）</li>
+        <li class="only-v4"><b>背带或轻便伞车</b>：岛上石板路多，大推车不好推</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>防晒与海边</h4>
+      <ul>
+        <li>儿童物理防晒 SPF30+（2 小时补涂）、遮阳帽、太阳镜</li>
+        <li>遮阳伞/帐篷、沙滩铲桶、防沙垫</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>健康与安全</h4>
+      <ul>
+        <li>退烧药、口服补液盐、止泻药、创可贴、驱蚊液、退热贴</li>
+        <li>芦荟胶 / 晒后修复</li>
+        <li>写有父母手机号的卡片</li>
+        <li>孩子熟悉的零食、小餐具、围兜、常温奶/奶粉（如需）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn">
+    <strong>应急。</strong>三亚市妇幼保健院、三亚市人民医院；出现持续高热、腹泻脱水、严重晒伤及时就医。
+  </div>
+</section>
+
+<section>
+  <h2>出发前 3 天复核清单</h2>
+  <div class="check only-v3">
+    <div>三亚港潮汐表（重点核对 <b>12/30 干潮时间</b>，修正推算值）</div>
+    <div>气象 / 海事风浪预报（决定 12/27 能否出海；浪大则切预案 A 或 B）——直接看顶部「实时天气 · 潮汐 · 风浪」页面</div>
+    <div>拼船产品的退改政策、出发码头与开航时间</div>
+    <div>亚龙湾酒店订单与入住时间（12/29 13:45 前后到）</div>
+    <div><b>太阳湾路是否已解除交通管制</b>（2026/7/13 起管制，若 12/30 仍管制，这天赶海要改地点）</div>
+    <div>红树林水乐园权益核销方式</div>
+  </div>
+  <div class="check only-v4">
+    <div><b>西岛船班与码头</b>：打景区电话 <b>0898-88910888</b> 确认 12/29 能否登岛、12/31 能否离岛、码头位置（12/11–12/31 临时改夏季码头）</div>
+    <div><b>气象 / 海事风浪预报</b>：决定 12/27 能否出海、12/29 能否上岛、12/31 能否离岛——直接看顶部「实时天气 · 潮汐 · 风浪」页面</div>
+    <div>三亚港潮汐表（重点核对 <b>12/30 干潮约 10:50、12/31 干潮约 11:30</b>，修正推算值）</div>
+    <div><b>西岛民宿订单</b>：确认是否可免费取消、码头接送、婴儿床 / 围栏、空调热水；<b>若预报停航就取消改住陆地</b></div>
+    <div>拼船产品的退改政策、出发码头与开航时间</div>
+    <div>红树林水乐园权益核销方式</div>
+    <div>西岛门船票（网上提前 1 小时买更便宜）</div>
+  </div>
+</section>
+
+  <div class="backbar b4">
+    <span class="cur">当前：<b>优化版 v4</b>（西岛）</span>
+    <label for="v3" class="lab">← 回到原方案 v3</label>
+  </div>
+  <div class="backbar b3">
+    <span class="cur">当前：<b>原方案 v3</b>（亚龙湾）</span>
+    <label for="v4" class="lab">看优化版 v4 →</label>
+  </div>
+
+<footer>
+  航班：用户提供的订票截图（2026-12-13 识别）。酒店：用户提供的预约信息 + 公开渠道描述；具体房型与套餐权益以本人订单为准。<br>
+  潮汐、天气与风浪：不在本页维护，请看「实时天气 · 潮汐 · 风浪」页面（顶部入口），那里每次打开自动拉取最新预报。潮汐为天文潮位，不含气象增减水。<br>
+  景区开放时间、票价、船班与海钓报价：景区官网、去哪儿、同程、携程公开页面（检索 2026-12-13 / 12-14）。<br>
+  休闲垂钓合规：海南省人大常委会《海南自由贸易港休闲渔业促进规定》（公告第 115 号，2026/12/1 施行）；海南省农业农村厅 2026 年伏季休渔告知书。赶海生态红线：2026 年新版《三亚市海洋生态保护条例》公开解读。<br>
+  交通耗时：亚龙湾 → 凤凰机场约 32 公里 / 40 分钟；红树林 → 肖旗港码头约 15.5 公里 / 27–29 分钟；肖旗港 → 凤凰机场约 6.4 公里 / 15–17 分钟（地图路径规划，检索 2026-12-14）。<br>
+  <b>v4 新增信息（检索 2026-12-14）</b>：西岛门票、船班、码头调整与乌龟滩栈道暂停，取自三亚西岛海洋文化旅游区官方公告与去哪儿 / 携程景点页；西岛住宿与赶海点位取自携程、同程、马蜂窝公开页面与住客点评；天涯小镇、鹿回头取自三亚市旅游官方号与携程攻略。<br>
+  <b>12/28 四选一与西岛民宿清单（检索 2026-12-14）</b>：南山文化旅游区票价（旺季 129 元 / 观光车 30 元 / 1.2 米以下免票）与园区面积、鹿回头免费门票与观光车价格，取自携程 / 同程景点页与景区公开攻略；车程取自地图路径规划。民宿评分、点评数、起价、亲子房型、码头接送与赶海工具，取自携程 / 同程 / Trip.com 公开房型页与住客点评（树下·萨瓦呢「所有房型不可加床及婴儿床」取自其平台政策页）。<b>民宿起价为最低档房型参考价，跨年旺季实际更高；「免费取消」政策每单不同，务必在订单页确认截止时间。</b><br>
+  太阳湾路交通管制：三亚市人民政府 12345 工单 20261101205950、20261109240016，吉阳区政府工单 20261012115577、20261020149754、20261114264678（2026 年 10–11 月答复）。<br>
+  日出日落时间：timeanddate.com 三亚 2026 年 12 月。<br>
+  <b>数据冲突已标注</b>：西岛"离岛末班船"在不同渠道有 17:30 / 19:00 两种写法，本页按景区官方"平日离岛末班 19:00、住岛游客最迟 17:30 登岛"执行，返程日仍按 13:45 离岛留足余量；水族馆营业时间、票价和儿童免票口径在渠道间不一致，已并列说明。船票、海钓报价随季节和船型浮动，以商家当日公示为准。
+</footer>
+
+</div>
+</div>
+</body>
+</html>

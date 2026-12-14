@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+sanya-live/node_modules/
+
+# Wrangler 本地状态（含本地 R2 模拟数据）
+.wrangler/
+sanya-live/.wrangler/
+
+# 本地密钥：相册上传口令。切勿提交。
+# 部署到 Cloudflare 时用 `wrangler secret put ALBUM_PASSCODE` 设置。
+.dev.vars
+sanya-live/.dev.vars
+
+# public/ 由 tools/build.mjs 从仓库根目录的 HTML 生成，部署前先跑 npm run build
+sanya-live/public/
+
+# WorkBuddy 工作区元数据
+.workbuddy/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三亚亲子之旅 · 照片直播</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --ink:#17333f;--ink-soft:#4a6673;--sea:#0e7c86;--sea-deep:#075a63;
+    --sand:#f6e9d2;--sand-deep:#e8cf9f;--coral:#e2603f;--bg:#fbf8f2;
+    --card:#ffffff;--line:#e3e9e8;--shadow:0 6px 24px rgba(16,75,84,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 20px 64px}
+
+  header{background:linear-gradient(135deg,#0b6c77 0%,#0e8b8f 55%,#26a69a 100%);
+    color:#fff;border-radius:18px;padding:26px 30px;box-shadow:var(--shadow)}
+  header h1{margin:0;font-size:25px;line-height:1.3}
+  header .sub{margin:8px 0 0;font-size:13px;opacity:.92}
+
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+  .bar .st{font-size:13px;color:var(--ink-soft)}
+  .btn{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--sea-deep);
+    border-radius:999px;padding:7px 16px;font-size:13px;font-family:inherit;transition:all .15s}
+  .btn:hover{border-color:var(--sea);background:#eff5f4}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .btn.primary{background:var(--sea);border-color:var(--sea);color:#fff}
+  .btn.primary:hover{background:var(--sea-deep)}
+  .btn.danger{color:#a93518;border-color:#f3c5b6}
+  .bar .sp{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+
+  .up{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;box-shadow:var(--shadow);margin-top:16px;display:none}
+  .up.on{display:block}
+  .up h2{margin:0 0 12px;font-size:16px;padding-left:11px;border-left:4px solid var(--sea);line-height:1.3}
+  .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .field{display:grid;gap:5px}
+  .field label{font-size:12px;color:var(--ink-soft)}
+  .field input[type=text],.field input[type=password]{
+    border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13px;
+    font-family:inherit;color:var(--ink);background:#fff;width:100%}
+  .field input:focus{outline:none;border-color:var(--sea)}
+  .pick{margin-top:12px}
+  .pick input[type=file]{font-size:13px;color:var(--ink-soft);max-width:100%}
+  .upfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+  .upfoot .msg{font-size:12px;color:var(--ink-soft)}
+  .upfoot .btn{margin-left:auto}
+  .err{background:#fdeee9;border:1px solid #f3c5b6;border-radius:10px;padding:10px 13px;
+    font-size:12px;color:#8f3a22;margin-top:12px}
+  .ok{background:#e4f4ec;border:1px solid #b9dfc9;border-radius:10px;padding:10px 13px;
+    font-size:12px;color:#1c6b45;margin-top:12px}
+
+  .exp{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 18px;box-shadow:var(--shadow);margin-top:12px;display:none}
+  .exp.on{display:block}
+  .exp-row{display:flex;align-items:center;gap:10px}
+  .exp-txt{font-size:13px;color:var(--ink)}
+  .exp-row .btn{margin-left:auto}
+  .exp-track{height:8px;border-radius:999px;background:#e8f1f2;overflow:hidden;margin-top:10px}
+  .exp-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sea),#62dcc6);
+    transition:width .2s}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:18px}
+  .ph{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in;transition:transform .15s}
+  .ph:hover{transform:translateY(-2px)}
+  .ph img{display:block;width:100%;height:210px;object-fit:cover;background:#eef3f3}
+  .ph .cap{padding:8px 11px;font-size:12px;color:var(--ink-soft);line-height:1.5}
+  .ph .cap b{color:var(--ink);font-weight:700}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;
+    padding:44px 20px;text-align:center;color:var(--ink-soft);font-size:14px;margin-top:18px}
+
+  .lb{position:fixed;inset:0;background:rgba(10,32,38,.9);display:none;align-items:center;
+    justify-content:center;flex-direction:column;padding:20px;z-index:50}
+  .lb.on{display:flex}
+  .lb img{max-width:94vw;max-height:78vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  .lb .meta{margin-top:14px;color:#dce9ea;font-size:13px;text-align:center;max-width:90vw}
+  .lb .meta b{color:#fff}
+  .lb .acts{margin-top:12px;display:flex;gap:10px}
+  .lb .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+  .lb .btn:hover{background:rgba(255,255,255,.26)}
+
+  footer{margin-top:26px;font-size:12px;color:#8a9ea6;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+  @media(max-width:760px){.fields{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}header{padding:20px}}
+</style>
+
+<style id="sanya-theme">
+  /* —— 三亚海岛配色：碧海 / 沙滩 / 珊瑚 / 椰绿 / 阳光黄 —— */
+  :root{
+    --ink:#12414d;--ink-soft:#4f7480;
+    --sea:#0fa3b8;--sea-deep:#0a7488;
+    --aqua:#3fd0d8;--sky:#e9f9fc;
+    --sand:#fff4dc;--sand-deep:#f6d79a;
+    --coral:#ff6f59;--sun:#ffc940;--palm:#2fae7b;--pink:#ff9cc0;--lilac:#b79cf0;
+    --bg:#f4fbfc;--card:#ffffff;--line:#d7edf0;
+    --shadow:0 10px 30px rgba(10,116,136,.13);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(circle at 8% 6%, rgba(255,201,64,.26) 0 110px, transparent 112px),
+      radial-gradient(circle at 92% 12%, rgba(63,208,216,.22) 0 150px, transparent 152px),
+      radial-gradient(circle at 86% 78%, rgba(255,156,192,.16) 0 170px, transparent 172px),
+      radial-gradient(circle at 10% 82%, rgba(47,174,123,.14) 0 150px, transparent 152px),
+      linear-gradient(180deg,#e9f9fc 0%,#f5fcfd 42%,#fff8e9 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+  }
+  /* 细小的波点底纹，像沙滩上的小贝壳 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(15,163,184,.10) 1.5px, transparent 1.7px);
+    background-size:26px 26px;opacity:.55;
+  }
+  .wrap{position:relative;z-index:1}
+
+  /* —— 顶部大标题区：碧海渐变 + 太阳 + 浪花 + 小螃蟹 —— */
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#0a8ea6 0%,#17b3c6 48%,#62dcc6 100%);
+    border-radius:28px;padding:34px 36px 50px;
+    box-shadow:0 14px 36px rgba(10,116,136,.24);
+  }
+  header::before{
+    content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff6c2 0%,#ffd45e 52%,rgba(255,196,46,0) 72%);
+  }
+  header::after{
+    content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;
+    border-radius:50%;background:rgba(255,255,255,.10);
+  }
+  header h1,header .sub,header .eyebrow,header .pillrow,header .nav{position:relative;z-index:2}
+  header h1{font-weight:800;letter-spacing:.5px;text-shadow:0 2px 10px rgba(6,70,84,.25)}
+  header .pill,header .nav a{
+    background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);
+    font-weight:700;border-radius:999px;
+  }
+  header .nav a:hover{background:rgba(255,255,255,.36)}
+  .hwave{position:absolute;left:0;bottom:0;width:100%;height:30px;z-index:1;
+    color:rgba(255,255,255,.30);display:block}
+  .hbub{position:absolute;border-radius:50%;background:rgba(255,255,255,.24);z-index:1}
+  .hcrab{position:absolute;right:30px;bottom:24px;width:78px;height:auto;z-index:2;
+    filter:drop-shadow(0 4px 6px rgba(6,70,84,.25))}
+
+  /* —— 卡片：更圆、更软，带一条糖果色顶边 —— */
+  .c,.day,.box,.check,.panel,.planpanel,.tablewrap,.up,.empty,.switchbar,.quick a{
+    border-radius:20px;border-color:var(--line);box-shadow:var(--shadow);
+  }
+  .c{position:relative;overflow:hidden;padding-top:19px}
+  .c::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:6px;
+    background:linear-gradient(90deg,var(--aqua),var(--sun),var(--coral));
+  }
+  .day{position:relative;overflow:hidden}
+  .day::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,var(--aqua),var(--palm));
+  }
+  .day h3{padding-left:6px}
+
+  /* —— 小标题：胶囊底色，像泳圈 —— */
+  h2,.panel h2,.up h2{
+    border-left:none;padding:8px 18px;border-radius:16px;font-weight:800;
+    background:linear-gradient(90deg,#e2f7fa,#fff4dc);display:inline-block;
+  }
+
+  /* —— 按钮与方案切换：圆润、弹跳 —— */
+  .btn,.tabs label{border-radius:999px;font-weight:700;border-width:2px;
+    transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover,.tabs label:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(135deg,#0fa3b8,#3fd0d8);border-color:transparent;
+    box-shadow:0 6px 16px rgba(15,163,184,.35)}
+  #p-main:checked ~ .wrap label[for=p-main],
+  #p-a:checked ~ .wrap label[for=p-a],
+  #p-b:checked ~ .wrap label[for=p-b],
+  #p-c:checked ~ .wrap label[for=p-c]{
+    background:linear-gradient(135deg,#0fa3b8,#3fd0d8);border-color:transparent;color:#fff;
+    box-shadow:0 6px 16px rgba(15,163,184,.35);
+  }
+  .switchbar{border-width:2px}
+
+  /* —— 表格 —— */
+  thead th{background:linear-gradient(90deg,#e2f7fa,#f0fbfd);color:#0a7488}
+  tbody tr:hover{background:#f6fdfe}
+
+  /* —— 标签：糖果色 —— */
+  .bd,.tag{border-radius:999px;padding:3px 11px}
+  .bd.good{background:#dff7ea;color:#12855a}
+  .bd.caution,.bd.est,.tag.est{background:#fff1cf;color:#9a6a10}
+  .bd.bad,.tag.key{background:#ffe6e0;color:#c2401f}
+  .bd.unknown{background:#eef4f6;color:#5d7078}
+  .bd.src,.tag{background:#e2f7fa;color:#0a7488}
+
+  /* —— 提示条 —— */
+  .note{background:#fff7e3;border-color:var(--sand-deep);color:#7a5a1c;border-radius:16px}
+  .warn,.err{background:#fff0ec;border-color:#ffc4b8;color:#a9371c;border-radius:16px}
+  .ok{background:#dff7ea;border-color:#b9e6cd;color:#12855a;border-radius:16px}
+
+  /* —— 主页两个入口：图标放进小圆盘，悬停时轻轻歪一下 —— */
+  .quick a{border-width:2px;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .quick a:hover{transform:translateY(-3px) rotate(-.4deg);
+    box-shadow:0 14px 30px rgba(10,116,136,.18);border-color:var(--aqua)}
+  .quick .ico{
+    width:48px;height:48px;border-radius:50%;flex:none;font-size:24px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#fff4dc,#ffe2a8);
+  }
+  .quick a:nth-child(2) .ico{background:linear-gradient(135deg,#e2f7fa,#b9ecf2)}
+
+  /* —— 清单前缀换成小贝壳 —— */
+  .check div::before{content:"🐚 "}
+
+  /* —— 照片墙：圆角更大，悬停时轻微歪头 —— */
+  .ph{border-radius:18px;border-width:2px;transition:transform .18s,box-shadow .18s}
+  .ph:hover{transform:translateY(-4px) rotate(.6deg);box-shadow:0 14px 28px rgba(10,116,136,.2)}
+  .ph img{height:220px}
+
+  footer{border-top:2px dotted var(--line);color:#6d8f99}
+
+  @media(max-width:760px){
+    header{padding:24px 20px 44px;border-radius:22px}
+    .hcrab{width:56px;right:14px;bottom:18px}
+  }
+  @media print{
+    body{background:#fff}
+    body::before,.hwave,.hbub,.hcrab{display:none}
+    header{background:#0a8ea6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>三亚亲子之旅 · 照片直播</h1>
+  <p class="sub">2026.12.26 – 12.31 · 照片上传后这里会实时更新，刷新页面即可看到最新</p>
+<div class="hdeco" aria-hidden="true">
+  <span class="hbub" style="left:6%;top:22%;width:16px;height:16px"></span>
+  <span class="hbub" style="left:11%;top:58%;width:9px;height:9px"></span>
+  <span class="hbub" style="left:34%;top:14%;width:11px;height:11px"></span>
+  <span class="hbub" style="left:62%;top:70%;width:13px;height:13px"></span>
+  <svg class="hwave" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path fill="currentColor" d="M0,28 C150,58 300,0 450,28 C600,58 750,0 900,28 C1050,58 1150,18 1200,28 L1200,60 L0,60 Z"/>
+  </svg>
+  <svg class="hcrab" viewBox="0 0 100 84">
+    <g fill="none" stroke="#ff6f59" stroke-width="6" stroke-linecap="round">
+      <path d="M16 58 q-10 6 -4 14"/><path d="M24 64 q-9 8 -2 16"/><path d="M84 58 q10 6 4 14"/><path d="M76 64 q9 8 2 16"/>
+    </g>
+    <g fill="#ff6f59">
+      <ellipse cx="50" cy="48" rx="30" ry="22"/>
+      <circle cx="22" cy="24" r="11"/><circle cx="78" cy="24" r="11"/>
+      <path d="M13 18 l9 -10 l9 10 z"/><path d="M69 18 l9 -10 l9 10 z"/>
+    </g>
+    <circle cx="40" cy="42" r="6" fill="#fff"/><circle cx="60" cy="42" r="6" fill="#fff"/>
+    <circle cx="41" cy="43" r="2.8" fill="#12414d"/><circle cx="61" cy="43" r="2.8" fill="#12414d"/>
+    <path d="M41 57 q9 7 18 0" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <circle cx="30" cy="53" r="3.5" fill="#ff9cc0"/><circle cx="70" cy="53" r="3.5" fill="#ff9cc0"/>
+  </svg>
+</div>
+</header>
+
+<div class="bar">
+  <span class="st" id="st">正在加载照片…</span>
+  <span class="sp">
+    <button class="btn" id="refresh" type="button">刷新</button>
+    <button class="btn" id="exportAll" type="button">批量导出</button>
+    <button class="btn primary" id="toggleUp" type="button">上传照片</button>
+  </span>
+</div>
+
+<div class="exp" id="exp">
+  <div class="exp-row">
+    <span class="exp-txt" id="expTxt">正在打包…</span>
+    <button class="btn" id="expCancel" type="button">取消</button>
+  </div>
+  <div class="exp-track"><div class="exp-bar" id="expBar"></div></div>
+</div>
+
+<div class="up" id="up">
+  <h2>上传照片</h2>
+  <div class="fields">
+    <div class="field">
+      <label for="pass">上传口令（只有家人有）</label>
+      <input type="password" id="pass" placeholder="请输入口令" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="who">你的称呼（可选）</label>
+      <input type="text" id="who" placeholder="例如：Steven" maxlength="40">
+    </div>
+    <div class="field">
+      <label for="cap">说明（可选）</label>
+      <input type="text" id="cap" placeholder="例如：太阳湾赶海" maxlength="200">
+    </div>
+  </div>
+  <div class="pick">
+    <input type="file" id="files" accept="image/*" multiple>
+  </div>
+  <div id="upmsg"></div>
+  <div class="upfoot">
+    <span class="msg">单张不超过 10MB，可一次选多张；手机拍的大图会自动压到 1600 像素再上传。</span>
+    <button class="btn primary" id="send" type="button">开始上传</button>
+  </div>
+</div>
+
+<div id="list"></div>
+
+<footer>
+  照片由 Steven 一家旅途中上传，版权归拍摄者所有，请勿用于商业用途。<br>
+  页面每分钟自动检查一次新照片，也可以手动点「刷新」。
+</footer>
+
+</div>
+
+<div class="lb" id="lb">
+  <img id="lbImg" alt="">
+  <div class="meta" id="lbMeta"></div>
+  <div class="acts">
+    <button class="btn" id="lbDel" type="button">删除这张</button>
+    <button class="btn" id="lbClose" type="button">关闭</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // 线上接口地址。部署后把 __PROD_API__ 替换成实际的 workers.dev 地址，
+  // 这样本地双击打开这份 HTML 也能用（file:// 下无法用相对路径）。
+  var PROD_API = '__PROD_API__';
+  var PASS_KEY = 'sanya_album_pass';
+
+  var stEl = document.getElementById('st');
+  var listEl = document.getElementById('list');
+  var upEl = document.getElementById('up');
+  var upmsg = document.getElementById('upmsg');
+  var passEl = document.getElementById('pass');
+  var whoEl = document.getElementById('who');
+  var capEl = document.getElementById('cap');
+  var filesEl = document.getElementById('files');
+  var sendBtn = document.getElementById('send');
+  var refreshBtn = document.getElementById('refresh');
+  var toggleUp = document.getElementById('toggleUp');
+  var exportBtn = document.getElementById('exportAll');
+  var expEl = document.getElementById('exp');
+  var expTxt = document.getElementById('expTxt');
+  var expBar = document.getElementById('expBar');
+  var expCancel = document.getElementById('expCancel');
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbMeta = document.getElementById('lbMeta');
+  var lbDel = document.getElementById('lbDel');
+  var lbClose = document.getElementById('lbClose');
+
+  var photos = [];
+  var current = null;
+  var exportAbort = null;
+
+  // CRC32 查表。上传时在浏览器里算好随表单一起提交，
+  // 服务端打包 ZIP 时直接取用，省下实时计算的开销。
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var i = 0; i < 256; i++) {
+      var c = i;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32Of(buf) {
+    var bytes = new Uint8Array(buf);
+    var c = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) {
+      c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getMonth() + 1 + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function apiBase() {
+    var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+    if (isHttp) return '';
+    return PROD_API.indexOf('__') === 0 ? null : PROD_API;
+  }
+
+  function apiUrl(path) {
+    var base = apiBase();
+    return base === null ? null : base + path;
+  }
+
+  function getPass() {
+    try { return sessionStorage.getItem(PASS_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function setPass(v) {
+    try { sessionStorage.setItem(PASS_KEY, v); } catch (e) { /* 隐私模式下可能写不进去 */ }
+  }
+
+  function msg(kind, text) {
+    upmsg.textContent = '';
+    if (text) upmsg.appendChild(el('div', kind, text));
+  }
+
+  // 把大图 / HEIC 压成 JPEG 再上传。解码失败就原样上传，不阻断。
+  function convert(file) {
+    return new Promise(function (resolve) {
+      if (!window.createImageBitmap || !/^image\//.test(file.type)) return resolve(file);
+      if (file.type === 'image/jpeg' && file.size < 1.2 * 1024 * 1024) return resolve(file);
+      createImageBitmap(file).then(function (bmp) {
+        var maxSide = 1600;
+        var scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+        var cw = Math.max(1, Math.round(bmp.width * scale));
+        var ch = Math.max(1, Math.round(bmp.height * scale));
+        var cv = document.createElement('canvas');
+        cv.width = cw; cv.height = ch;
+        cv.getContext('2d').drawImage(bmp, 0, 0, cw, ch);
+        cv.toBlob(function (blob) {
+          if (!blob) return resolve(file);
+          var base = (file.name || 'photo').replace(/\.[^.]+$/, '');
+          resolve(new File([blob], base + '.jpg', { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.85);
+      }).catch(function () { resolve(file); });
+    });
+  }
+
+  function render() {
+    listEl.textContent = '';
+    exportBtn.disabled = !photos.length;
+    if (!photos.length) {
+      listEl.appendChild(el('div', 'empty', '还没有照片。旅途中上传后会出现在这里。'));
+      return;
+    }
+    var grid = el('div', 'grid');
+    photos.forEach(function (p) {
+      var card = el('div', 'ph');
+      var img = el('img');
+      img.loading = 'lazy';
+      img.alt = p.caption || '旅行照片';
+      img.src = p.url;
+      card.appendChild(img);
+      var cap = el('div', 'cap');
+      if (p.caption) cap.appendChild(el('b', null, p.caption));
+      var meta = [];
+      if (p.uploader) meta.push(p.uploader);
+      meta.push(fmtTime(p.uploadedAt));
+      cap.appendChild(el('div', null, meta.join(' · ')));
+      card.appendChild(cap);
+      card.addEventListener('click', function () { openLightbox(p); });
+      grid.appendChild(card);
+    });
+    listEl.appendChild(grid);
+  }
+
+  function openLightbox(p) {
+    current = p;
+    lbImg.src = p.url;
+    lbMeta.textContent = '';
+    if (p.caption) lbMeta.appendChild(el('b', null, p.caption + '　'));
+    var meta = [];
+    if (p.uploader) meta.push(p.uploader);
+    meta.push(fmtTime(p.uploadedAt));
+    lbMeta.appendChild(document.createTextNode(meta.join(' · ')));
+    lb.classList.add('on');
+  }
+
+  function closeLightbox() {
+    lb.classList.remove('on');
+    lbImg.src = '';
+    current = null;
+  }
+
+  function load(silent) {
+    var url = apiUrl('/api/photos');
+    if (!url) {
+      stEl.textContent = '本地文件未配置线上地址，请打开线上链接查看';
+      listEl.textContent = '';
+      listEl.appendChild(el('div', 'empty', '这份文件需要通过线上链接打开才能看到照片。'));
+      return;
+    }
+    if (!silent) stEl.textContent = '正在加载照片…';
+    fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        photos = data.photos || [];
+        render();
+        stEl.textContent = '共 ' + photos.length + ' 张 · 更新于 ' + fmtTime(new Date().toISOString());
+      })
+      .catch(function (e) {
+        if (!silent) {
+          stEl.textContent = '加载失败：' + (e && e.message ? e.message : e);
+        }
+      });
+  }
+
+  function upload() {
+    var pass = passEl.value.trim();
+    var files = Array.prototype.slice.call(filesEl.files || []);
+    if (!pass) { msg('err', '请先输入上传口令。'); return; }
+    if (!files.length) { msg('err', '请先选择照片。'); return; }
+
+    var url = apiUrl('/api/photos');
+    if (!url) { msg('err', '本地文件无法上传，请打开线上链接。'); return; }
+
+    sendBtn.disabled = true;
+    msg('ok', '正在处理并上传 ' + files.length + ' 张…');
+
+    Promise.all(files.map(convert)).then(function (converted) {
+      return Promise.all(converted.map(function (f) {
+        // 读成 ArrayBuffer 算 CRC32。失败就跳过，服务端会在导出时补算。
+        if (!f.arrayBuffer) return { f: f, crc: null };
+        return f.arrayBuffer().then(function (buf) {
+          return { f: f, crc: crc32Of(buf) };
+        }).catch(function () { return { f: f, crc: null }; });
+      }));
+    }).then(function (items) {
+      var form = new FormData();
+      items.forEach(function (it) {
+        form.append('file', it.f, it.f.name);
+        // 与 file 严格同序；缺失时补空串占位，避免服务端错位配对
+        form.append('crc32', it.crc == null ? '' : String(it.crc));
+      });
+      form.append('uploader', whoEl.value.trim());
+      form.append('caption', capEl.value.trim());
+      return fetch(url, { method: 'POST', headers: { 'X-Album-Passcode': pass }, body: form });
+    }).then(function (r) {
+      return r.json().then(function (body) { return { ok: r.ok, body: body }; });
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.body && res.body.error ? res.body.error : 'HTTP 上传失败');
+      setPass(pass);
+      var skipped = res.body.skipped || [];
+      var text = '成功上传 ' + res.body.saved + ' 张。';
+      if (skipped.length) {
+        text += '跳过 ' + skipped.length + ' 张：' +
+          skipped.map(function (s) { return s.name + '（' + s.reason + '）'; }).join('；');
+      }
+      msg('ok', text);
+      filesEl.value = '';
+      load(true);
+    }).catch(function (e) {
+      msg('err', '上传失败：' + (e && e.message ? e.message : e));
+    }).then(function () {
+      sendBtn.disabled = false;
+    });
+  }
+
+  function removeCurrent() {
+    if (!current) return;
+    var pass = passEl.value.trim() || getPass();
+    if (!pass) { alert('删除需要上传口令，请先在上传面板里输入。'); return; }
+    if (!confirm('确定删除这张照片吗？删除后无法恢复。')) return;
+    var url = apiUrl('/api/photos/' + encodeURIComponent(current.name));
+    fetch(url, { method: 'DELETE', headers: { 'X-Album-Passcode': pass } })
+      .then(function (r) {
+        if (!r.ok) return r.json().then(function (b) { throw new Error(b.error || 'HTTP ' + r.status); });
+      })
+      .then(function () { closeLightbox(); load(true); })
+      .catch(function (e) { alert('删除失败：' + (e && e.message ? e.message : e)); });
+  }
+
+  // —— 批量导出 ——
+  // 服务端流式生成 ZIP，前端边收边写盘，不把整个包放进内存。
+  // 用 showSaveFilePicker（Chrome/Edge）可以直接流式写入用户选定的文件；
+  // 不支持时退回 Blob 一次性下载。
+  function setProgress(pct, text) {
+    expBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    if (text) expTxt.textContent = text;
+  }
+
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+
+  function saveBlob(blob, filename) {
+    var a = document.createElement('a');
+    var objUrl = URL.createObjectURL(blob);
+    a.href = objUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(objUrl); }, 30000);
+  }
+
+  function exportAll() {
+    if (exportAbort) return;
+    var url = apiUrl('/api/export');
+    if (!url) { alert('这份文件需要通过线上链接打开才能导出。'); return; }
+    if (!photos.length) { alert('还没有照片可以导出。'); return; }
+
+    var today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    var filename = 'sanya-photos-' + today + '.zip';
+
+    var usePicker = typeof window.showSaveFilePicker === 'function';
+    var ready = usePicker
+      ? window.showSaveFilePicker({ suggestedName: filename, types: [{ description: 'ZIP 压缩包', accept: { 'application/zip': ['.zip'] } }] })
+          .catch(function (e) {
+            // 用户取消选择不算失败，直接结束；其它错误则退回普通下载
+            if (e && e.name === 'AbortError') return null;
+            return undefined;
+          })
+      : Promise.resolve(undefined);
+
+    ready.then(function (handle) {
+      if (usePicker && handle === null) return; // 用户取消了保存对话框
+      exportAbort = new AbortController();
+      exportBtn.disabled = true;
+      expEl.classList.add('on');
+      setProgress(0, '正在打包 ' + photos.length + ' 张照片…');
+
+      return fetch(url, { signal: exportAbort.signal })
+        .then(function (r) {
+          if (!r.ok) {
+            return r.json().catch(function () { return {}; }).then(function (b) {
+              throw new Error(b.error || ('HTTP ' + r.status));
+            });
+          }
+          var total = Number(r.headers.get('X-Export-Size')) || Number(r.headers.get('Content-Length')) || 0;
+          var count = r.headers.get('X-Photo-Count') || photos.length;
+          var reader = r.body.getReader();
+          var received = 0;
+
+          // 有文件句柄就流式写盘；否则累积成 Blob（浏览器内存有限，超大包会吃紧）
+          var writer = handle ? handle.createWritable() : null;
+          var parts = [];
+
+          function pump() {
+            return reader.read().then(function (res) {
+              if (res.done) return null;
+              received += res.value.byteLength;
+              if (writer) return writer.write(res.value).then(pump);
+              parts.push(res.value);
+              if (total) setProgress(received / total * 100, '正在下载 ' + fmtSize(received) + ' / ' + fmtSize(total));
+              return pump();
+            });
+          }
+
+          return pump().then(function () {
+            setProgress(100, '正在保存…');
+            if (writer) {
+              return writer.close().then(function () {
+                return { viaPicker: true, size: received, count: count };
+              });
+            }
+            return { viaPicker: false, blob: new Blob(parts, { type: 'application/zip' }), size: received, count: count };
+          });
+        })
+        .then(function (out) {
+          if (!out) return;
+          if (!out.viaPicker) saveBlob(out.blob, filename);
+          setProgress(100, '已导出 ' + out.count + ' 张（' + fmtSize(out.size) + '）');
+          setTimeout(function () { expEl.classList.remove('on'); }, 4000);
+        })
+        .catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          expEl.classList.remove('on');
+          alert('导出失败：' + (e && e.message ? e.message : e));
+        })
+        .then(function () {
+          exportAbort = null;
+          exportBtn.disabled = false;
+        });
+    });
+  }
+
+  toggleUp.addEventListener('click', function () {
+    upEl.classList.toggle('on');
+    if (upEl.classList.contains('on')) {
+      var saved = getPass();
+      if (saved && !passEl.value) passEl.value = saved;
+      passEl.focus();
+    }
+  });
+  sendBtn.addEventListener('click', upload);
+  refreshBtn.addEventListener('click', function () { load(false); });
+  exportBtn.addEventListener('click', exportAll);
+  expCancel.addEventListener('click', function () {
+    if (exportAbort) {
+      exportAbort.abort();
+      exportAbort = null;
+      exportBtn.disabled = false;
+      expEl.classList.remove('on');
+    }
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lbDel.addEventListener('click', removeCurrent);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+
+  load(false);
+  setInterval(function () {
+    if (document.visibilityState === 'visible') load(true);
+  }, 60000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') load(true);
+  });
+})();
+</script>
+</body>
+</html>

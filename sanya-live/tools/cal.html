@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0" />
+    <meta name="author" content="Leo.Chen">
+    <meta name="keywords" content="潮汐表,潮汐表,潮汐查询,潮汐,地图选择器" />
+    <meta name="description" content="海南-三亚市-三亚港,未来15天潮汐表和天气情况简报，包含了大潮、中潮、小潮、推荐赶海时间以及天气情况！" />
+    <link rel='dns-prefetch' href='https://www.eisk.cn' />
+    <link rel='dns-prefetch' href='http://r.eisk.cn' />
+    <link rel='dns-prefetch' href='https://pos.baidu.com' />
+    <link rel='dns-prefetch' href='https://api.map.baidu.com' />
+    <!-- 微信分享信息 -->
+    <meta name="wxtitle" content="2026年三亚港潮汐天气简报 - 潮历" />
+    <meta name="wxdesc" content="海南-三亚市-三亚港,未来15天潮汐表和天气情况简报，包含了大潮、中潮、小潮、推荐赶海时间以及天气情况！" />
+    <meta name="wximg" content="http://www.eisk.cn/static/app/images/tide.jpg" />
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta http-equiv="Cache-Control" content="no-transform" />
+    <meta http-equiv="Cache-Control" content="no-siteapp" />
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
+    <meta name="renderer" content="webkit">
+    <meta property="og:site_name" content="2026年三亚港潮汐天气简报 - 潮历" />
+    <meta property="og:title" content="2026年三亚港潮汐天气简报 - 潮历" />
+    <meta property="og:description" content="海南-三亚市-三亚港,未来15天潮汐表和天气情况简报，包含了大潮、中潮、小潮、推荐赶海时间以及天气情况！" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="http://www.eisk.cn/static/app/images/tide.jpg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:release_date" content="2026/12/14 16:37:06" />
+    <link rel="shortcut icon" href="/static/img/Logo75.png">
+    <link rel="icon" type="image/png" href="/static/img/Logo75.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/static/img/Logo75.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/static/img/Logo75.png" sizes="96x96" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/static/img/Logo75.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/img/Logo75.png" />
+    <meta name="apple-mobile-web-app-title" content="2026年三亚港潮汐天气简报 - 潮历">
+    <link rel="apple-touch-icon" href="/static/img/Logo75.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/static/img/Logo75.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/img/Logo75.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/static/img/Logo75.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/static/img/Logo75.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/static/img/Logo75.png" />
+    <meta name="application-name" content="2026年三亚港潮汐天气简报 - 潮历" />
+    <meta name="msapplication-TileColor" content="#409ced" />
+    <meta name="msapplication-square70x70logo" content="/static/img/Logo75.png" />
+    <meta name="msapplication-square150x150logo" content="/static/img/Logo75.png" />
+    <meta name="msapplication-wide310x150logo" content="/static/img/Logo75.png" />
+    <meta name="msapplication-square310x310logo" content="/static/img/Logo75.png" />
+    <meta name="msapplication-TileImage" content="/static/img/Logo75.png" />
+    
+    <link rel='stylesheet' type='text/css' href='/static/css/swiper-3.3.1.min.css?2017010301' />
+    <link rel="stylesheet" type="text/css" href="/static/GoFishing/css/style.css?202152" />
+    
+<link rel='stylesheet' type='text/css' href='/static/m/css/tides.css?201941'/>
+
+    <script type="text/javascript" src="/static/js/jquery-2.1.4.4K.min.js?20170112"></script>
+    <script type="text/javascript" src="/static/icon/iconfont.js?201708"></script>
+    <script type="text/javascript" src="/static/GoFishing/js/_layout.js?2021031"></script>
+    <script type="text/javascript" src="//cpro.baidustatic.com/cpro/ui/cm.js" async="async" defer="defer"></script>
+    <script type="text/javascript" src="/static/js/jquery.lazyload.js"></script>
+    <title>2026年三亚港潮汐天气简报 - 潮历</title>
+
+</head>
+<body>
+    <div class="message">
+        <span id="message_text"></span>
+    </div>
+    
+<style type="text/css">
+</style>
+
+<style>
+    .article {
+        padding: 0;
+        line-height: initial;
+        width: 100%;
+    }
+
+        .article .title {
+            color: #FFF;
+        }
+
+        .article .desc {
+            padding: 0.1rem 0.1rem;
+        }
+
+        .article h1 {
+            font-size: 0.28rem;
+        }
+
+        .article h4 {
+            font-size: 0.20rem;
+        }
+</style>
+<div id="download" style="width: 100%;">
+    <style>
+        body {
+            max-width: initial !important;
+        }
+
+        #app_download {
+            height: 0.5rem;
+            padding: 0.15rem 0;
+            background: #19464c;
+        }
+
+            #app_download .content {
+                width: 3.8rem;
+                top: 0.1rem;
+            }
+
+            #app_download .logo {
+                left: 0.15rem;
+                width: auto;
+                max-height: 0.73rem;
+                top: 0.04rem;
+            }
+
+            #app_download .download {
+                margin: auto;
+                height: 0.55rem;
+            }
+
+                #app_download .download img, #app_download .download span {
+                    top: 0.12rem;
+                }
+    </style>
+</div>
+<div class="container">
+
+    <article class="article">
+        <div class="desc">
+            <h1 class="title txt_tworow">2026年三亚港潮汐天气简报 - 潮历</h1>
+            <h4>
+                释：
+                海南-三亚市-三亚港,未来15天潮汐表和天气情况简报，包含了大潮、中潮、小潮、推荐赶海时间以及天气情况！
+                <br />
+                赶海尽量选择红色大潮日，括号里面为赶海评分，越高赶海越简单，100分满分！
+                <br />
+                潮汐数据来自国家海洋信息中心
+                <br />
+                <a style="color: #ff6a00;">
+                    仅供参考，需要结合实际情况,注意潮水升高，切勿下海
+                </a>
+            </h4>
+
+        </div>
+
+        <div class="calendarlist">
+            <div class="title" style="">
+                <div class="column column1">时间</div>
+                <div class="column column2">潮况</div>
+                <div class="column column5">潮汐</div>
+                <div class="column column3">天气</div>
+                <div class="column column4">浪</div>
+                <div class="column column6">风</div>
+            </div>
+        </div>
+        <div class="calendarlist">
+                <a href="/Tides/1001.html?date=2026-12-14">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour">12-14</div>
+                                    <div class="day"> 星期一</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">初六</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+00:34<span style="color:#ff8585">满潮</span>1.7米                                </div>
+
+                                <div class="tide2">
+09:49<span style="color:#aaaaff">干潮</span>0.5米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温27.88°C</div>
+                                <div class="dswrf">水温28.05°C</div>
+                            <div class="dswrf">气压1013hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">轻浪</div>
+                            <div class="wave1">1米</div>
+                                <div class="wave3">Max1.1米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">3级</div>
+                                <div class="wind1">16.4km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                09:49 - 23:59(??米)
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                00:34 - 09:49(0.5米)；
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：05:49 - 09:49(77.5分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-14  星期一 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-15">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour">12-15</div>
+                                    <div class="day"> 星期二</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">初七</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+01:15<span style="color:#ff8585">满潮</span>1.7米                                </div>
+
+                                <div class="tide2">
+10:23<span style="color:#aaaaff">干潮</span>0.5米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温26.58°C</div>
+                                <div class="dswrf">水温27.75°C</div>
+                            <div class="dswrf">气压1015hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.3米</div>
+                                <div class="wave3">Max1.6米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">4级</div>
+                                <div class="wind1">19.8km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                10:23 - 23:59(??米)
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                01:15 - 10:23(0.5米)；
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：06:23 - 10:23(74.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-15  星期二 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-16">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour" style="color: #00fe87 ">12-16</div>
+                                    <div class="day" style="color: #bdf6db "> 星期三</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">初八</div>
+                                    <div class="humidity" style="color: #00fe87 ">小潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+01:58<span style="color:#ff8585">满潮</span>1.6米                                </div>
+
+                                <div class="tide2">
+10:54<span style="color:#aaaaff">干潮</span>0.6米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温26.79°C</div>
+                                <div class="dswrf">水温27.5°C</div>
+                            <div class="dswrf">气压1014hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.8米</div>
+                                <div class="wave3">Max2米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">3级</div>
+                                <div class="wind1">14.3km/h</div>
+                                <div class="wind3">东风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                10:54 - 23:59(??米)
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                01:58 - 10:54(0.6米)；
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：06:54 - 10:54(70.5分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-16  星期三 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-17">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour" style="color: #00fe87 ">12-17</div>
+                                    <div class="day" style="color: #bdf6db "> 星期四</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">初九</div>
+                                    <div class="humidity" style="color: #00fe87 ">微潮</div>
+
+                                <div class="temperature" style="color: #bdf6db ">死汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+02:49<span style="color:#ff8585">满潮</span>1.4米                                </div>
+
+                                <div class="tide2">
+11:18<span style="color:#aaaaff">干潮</span>0.7米                                </div>
+
+                                <div class="tide2">
+18:15<span style="color:#ff8585">满潮</span>1.1米                                </div>
+
+                                <div class="tide2">
+22:09<span style="color:#aaaaff">干潮</span>1.0米                                </div>
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温26.69°C</div>
+                                <div class="dswrf">水温27.5°C</div>
+                            <div class="dswrf">气压1014hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.4米</div>
+                                <div class="wave3">Max1.6米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">3级</div>
+                                <div class="wind1">13.3km/h</div>
+                                <div class="wind3">东风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                11:18 - 18:15(1.1米)；22:09 - 23:59(??米)
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                02:49 - 11:18(0.7米)；18:15 - 22:09(1.0米)；
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：07:18 - 11:18(66.5分)；18:09 - 22:09(49.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-17  星期四 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-18">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour" style="color: #00fe87 ">12-18</div>
+                                    <div class="day" style="color: #bdf6db "> 星期五</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">初十</div>
+                                    <div class="humidity" style="color: #00fe87 ">小潮</div>
+
+                                <div class="temperature" style="color: #bdf6db ">死汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+03:52<span style="color:#ff8585">满潮</span>1.3米                                </div>
+
+                                <div class="tide2">
+11:30<span style="color:#aaaaff">干潮</span>0.7米                                </div>
+
+                                <div class="tide2">
+18:34<span style="color:#ff8585">满潮</span>1.2米                                </div>
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温26.63°C</div>
+                            <div class="dswrf">气压1014hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">轻浪</div>
+                            <div class="wave1">1.2米</div>
+                                <div class="wave3">Max1.3米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">3级</div>
+                                <div class="wind1">13.8km/h</div>
+                                <div class="wind3">东风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                11:30 - 18:34(1.2米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                03:52 - 11:30(0.7米)；18:34 - 23:59(??分)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：07:30 - 11:30(63.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-18  星期五 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-19">
+                    <div class="value" style="background-color: #100101;">
+                        <div class="column column1">
+                                    <div class="hour" style="color: #00fe87 ">12-19</div>
+                                    <div class="day" style="color: #bdf6db "> 星期六</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十一</div>
+                                    <div class="humidity" style="color: #00fe87 ">小潮</div>
+
+                                <div class="temperature" style="color: #bdf6db ">死汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+00:29<span style="color:#aaaaff">干潮</span>0.9米                                </div>
+
+                                <div class="tide2">
+05:16<span style="color:#ff8585">满潮</span>1.1米                                </div>
+
+                                <div class="tide2">
+11:34<span style="color:#aaaaff">干潮</span>0.8米                                </div>
+
+                                <div class="tide2">
+18:58<span style="color:#ff8585">满潮</span>1.4米                                </div>
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温26.37°C</div>
+                            <div class="dswrf">气压1014hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.3米</div>
+                                <div class="wave3">Max1.5米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">2级</div>
+                                <div class="wind1">11.5km/h</div>
+                                <div class="wind3">东风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                00:29 - 05:16(1.1米)；11:34 - 18:58(1.4米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                05:16 - 11:34(0.8米)；18:58 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：前天20:29 - 00:29(53.5分)；07:34 - 11:34(59.5分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-19  星期六 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-20">
+                    <div class="value" style="background-color: #100101;">
+                        <div class="column column1">
+                                    <div class="hour">12-20</div>
+                                    <div class="day"> 星期日</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十二</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #bdf6db ">死汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+02:24<span style="color:#aaaaff">干潮</span>0.8米                                </div>
+
+                                <div class="tide2">
+07:49<span style="color:#ff8585">满潮</span>0.9米                                </div>
+
+                                <div class="tide2">
+11:38<span style="color:#aaaaff">干潮</span>0.9米                                </div>
+
+                                <div class="tide2">
+19:26<span style="color:#ff8585">满潮</span>1.6米                                </div>
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">多云</div>
+                            <div class="visibility">气温24.39°C</div>
+                            <div class="dswrf">气压1016hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.7米</div>
+                                <div class="wave3">Max1.9米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">3级</div>
+                                <div class="wind1">14.8km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                02:24 - 07:49(0.9米)；11:38 - 19:26(1.6米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                07:49 - 11:38(0.9米)；19:26 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：前天22:24 - 02:24(62.0分)；07:38 - 11:38(57.5分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-20  星期日 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-21">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour">12-21</div>
+                                    <div class="day"> 星期一</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十三</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #bdf6db ">死汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+03:42<span style="color:#aaaaff">干潮</span>0.5米                                </div>
+
+                                <div class="tide2">
+19:59<span style="color:#ff8585">满潮</span>1.7米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">多云</div>
+                            <div class="visibility">气温23.36°C</div>
+                            <div class="dswrf">气压1017hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">2米</div>
+                                <div class="wave3">Max2.1米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">3级</div>
+                                <div class="wind1">14.1km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                03:42 - 19:59(1.7米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                19:59 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：前天23:42 - 03:42(73.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-21  星期一 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-22">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour">12-22</div>
+                                    <div class="day"> 星期二</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十四</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+04:42<span style="color:#aaaaff">干潮</span>0.3米                                </div>
+
+                                <div class="tide2">
+20:36<span style="color:#ff8585">满潮</span>1.9米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">多云</div>
+                            <div class="visibility">气温24.75°C</div>
+                            <div class="dswrf">气压1016hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">2.2米</div>
+                                <div class="wave3">Max2.3米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">2级</div>
+                                <div class="wind1">11.8km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                04:42 - 20:36(1.9米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                20:36 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：00:42 - 04:42(83.5分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-22  星期二 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-23">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour" style="color: #fe0000 ">12-23</div>
+                                    <div class="day" style="color: #ff91a0 "> 星期三</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十五</div>
+                                    <div class="humidity" style="color: #fe0000">大潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+05:36<span style="color:#aaaaff">干潮</span>0.2米                                </div>
+
+                                <div class="tide2">
+21:18<span style="color:#ff8585">满潮</span>2.0米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温23.03°C</div>
+                            <div class="dswrf">气压1015hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">2米</div>
+                                <div class="wave3">Max2.1米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">2级</div>
+                                <div class="wind1">11.6km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                05:36 - 21:18(2.0米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                21:18 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：01:36 - 05:36(92.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-23  星期三 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-24">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour" style="color: #fe0000 ">12-24</div>
+                                    <div class="day" style="color: #ff91a0 "> 星期四</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十六</div>
+                                    <div class="humidity" style="color: #fe0000">大潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+06:27<span style="color:#aaaaff">干潮</span>0.1米                                </div>
+
+                                <div class="tide2">
+22:06<span style="color:#ff8585">满潮</span>2.1米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">多云</div>
+                            <div class="visibility">气温20.54°C</div>
+                            <div class="dswrf">气压1016hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.7米</div>
+                                <div class="wave3">Max1.9米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">2级</div>
+                                <div class="wind1">9.3km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                06:27 - 22:06(2.1米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                22:06 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：02:27 - 06:27(97.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-24  星期四 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-25">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour" style="color: #fe0000 ">12-25</div>
+                                    <div class="day" style="color: #ff91a0 "> 星期五</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十七</div>
+                                    <div class="humidity" style="color: #fe0000">巨潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+07:17<span style="color:#aaaaff">干潮</span>0.0米                                </div>
+
+                                <div class="tide2">
+23:00<span style="color:#ff8585">满潮</span>2.1米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">小雨</div>
+                            <div class="visibility">气温21.08°C</div>
+                            <div class="dswrf">气压1015hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.3米</div>
+                                <div class="wave3">Max1.4米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">2级</div>
+                                <div class="wind1">10.6km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                07:17 - 23:00(2.1米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                23:00 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：03:17 - 07:17(98.5分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-25  星期五 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-26">
+                    <div class="value" style="background-color: #100101;">
+                        <div class="column column1">
+                                    <div class="hour">12-26</div>
+                                    <div class="day"> 星期六</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十八</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+08:05<span style="color:#aaaaff">干潮</span>0.1米                                </div>
+
+                                <div class="tide2">
+23:59<span style="color:#ff8585">满潮</span>2.0米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">多云</div>
+                            <div class="visibility">气温21.82°C</div>
+                            <div class="dswrf">气压1014hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">轻浪</div>
+                            <div class="wave1">1.2米</div>
+                                <div class="wave3">Max1.2米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">2级</div>
+                                <div class="wind1">9.9km/h</div>
+                                <div class="wind3">东北风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                08:05 - 23:59(2.0米)；
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                23:59 - 23:59(??米)
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：04:05 - 08:05(96.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-26  星期六 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-27">
+                    <div class="value" style="background-color: #100101;">
+                        <div class="column column1">
+                                    <div class="hour">12-27</div>
+                                    <div class="day"> 星期日</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">十九</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+08:50<span style="color:red">???</span>0.2米                                </div>
+
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">晴</div>
+                            <div class="visibility">气温21.55°C</div>
+                            <div class="dswrf">气压1015hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.6米</div>
+                                <div class="wave3">Max2.1米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">2级</div>
+                                <div class="wind1">8.3km/h</div>
+                                <div class="wind3">东风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-27  星期日 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+                <a href="/Tides/1001.html?date=2026-12-28">
+                    <div class="value" style="">
+                        <div class="column column1">
+                                    <div class="hour">12-28</div>
+                                    <div class="day"> 星期一</div>
+                        </div>
+                        <div class="column column2">
+                            <div class="temperature">二十</div>
+                                    <div class="humidity">中潮</div>
+
+                                <div class="temperature" style="color: #ff91a0 ">活汛</div>
+                        </div>
+                        <div class="column column5">
+                                <div class="tide2">
+01:00<span style="color:#ff8585">满潮</span>1.9米                                </div>
+
+                                <div class="tide2">
+09:32<span style="color:#aaaaff">干潮</span>0.3米                                </div>
+
+
+                        </div>
+                        <div class="column column3">
+                            <div class="skycon">晴</div>
+                            <div class="visibility">气温23.4°C</div>
+                            <div class="dswrf">气压1011hpa</div>
+                        </div>
+                        <div class="column column4">
+                            <div class="wave2">中浪</div>
+                            <div class="wave1">1.9米</div>
+                                <div class="wave3">Max2.1米</div>
+                        </div>
+                        <div class="column column6">
+                            <div class="column column8">
+                                <div class="wind2">3级</div>
+                                <div class="wind1">14.1km/h</div>
+                                <div class="wind3">东风</div>
+                            </div>
+                        </div>
+
+                        <div class="description">
+                            <span style="color: #ff8585">
+                                涨潮时间：
+                                09:32 - 23:59(??米)
+                            </span>
+                            <br />
+                            <span style="color: #aaaaff">
+                                退潮时间：
+                                01:00 - 09:32(0.3米)；
+                            </span>
+                        </div>
+                        <div class="description">
+                            赶海时间：05:32 - 09:32(83.0分)；
+                        </div>
+                        <div class="description">
+                            点击查看 <span style="color: #41a2c5"> 12-28  星期一 </span> 曲线图
+                        </div>
+                    </div>
+                </a>
+
+
+        </div>
+
+        <div style="height:0.5rem;">
+
+        </div>
+    </article>
+</div>
+
+
+
+     
+<a href="https://android.myapp.com/myapp/detail.htm?apkName=com.www.eisk.cn">
+    <img id="APPQRCode" src="/static/img/APPQRCode.png" style="display:none;" />
+</a>
+
+<footer>
+    <a><label><input type="checkbox" id="BackgroundAnimation" onchange="setBackgroundAnimation();" checked />背景动画</label></a>
+    <br />
+    Copyright © 2014 <a href="/content/385" style="margin-right: 0.05rem;">Eisk.CN</a>.<a href="/List/0" style="margin-right: 0.05rem;">All</a>rights reserved
+    <a href="#" onclick="OpenAPPQRCode();" style="display:none;">APP下载</a>
+
+    <br />
+    <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44170202000142">
+        <img class="icon" src="/static/img/gongan.png">粤公网安备 44170202000142号
+    </a>
+    <a id="beian" target="_blank" href="https://beian.miit.gov.cn/">粤ICP备14100453号</a>
+
+
+
+    <a href="/sitemap.xml">网站地图</a>
+
+
+    <script type="text/javascript">
+       
+        var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");
+        document.write(unescape("%3Cspan id='cnzz_stat_icon_1000297457'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s5.cnzz.com/z_stat.php%3Fid%3D1000297457' type='text/javascript'%3E%3C/script%3E"));
+
+        function OpenAPPQRCode() {
+            if ($('#APPQRCode').css("display") == "none") $('#APPQRCode').fadeIn(1000); else $('#APPQRCode').css("display", "none");
+        }
+        $(function () {
+            var bp = document.createElement('script');
+            var curProtocol = window.location.protocol.split(':')[0];
+            if (curProtocol === 'https') {
+                bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+            }
+            else {
+                bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+            }
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(bp, s);
+        });
+    </script> 
+    </footer>
+
+
+
+<script type='text/javascript' src='/static/js/swiper-3.3.1.min.js?2017010301'></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "sanya-live",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "node tools/build.mjs",
+    "fit-tide": "node tools/fit-tide.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

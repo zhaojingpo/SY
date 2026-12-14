@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三亚实时天气 · 潮汐 · 风浪 · 2026.12.26–12.31</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --ink:#17333f;--ink-soft:#4a6673;--sea:#0e7c86;--sea-deep:#075a63;
+    --sand:#f6e9d2;--sand-deep:#e8cf9f;--coral:#e2603f;--bg:#fbf8f2;
+    --card:#ffffff;--line:#e3e9e8;--shadow:0 6px 24px rgba(16,75,84,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 22px 64px}
+
+  header{background:linear-gradient(135deg,#0b6c77 0%,#0e8b8f 55%,#26a69a 100%);
+    color:#fff;border-radius:18px;padding:26px 30px;box-shadow:var(--shadow)}
+  header h1{margin:0;font-size:25px;line-height:1.3}
+  header .sub{margin:8px 0 0;font-size:13px;opacity:.92}
+
+  .nav{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}
+  .nav a{text-decoration:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    color:#fff;border-radius:999px;padding:6px 14px;font-size:13px}
+  .nav a:hover{background:rgba(255,255,255,.26)}
+
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+  .bar .st{font-size:13px;color:var(--ink-soft)}
+  .btn{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--sea-deep);
+    border-radius:999px;padding:6px 15px;font-size:13px;font-family:inherit;transition:all .15s}
+  .btn:hover{border-color:var(--sea);background:#eff5f4}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .bar .btn{margin-left:auto}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow)}
+  .c-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .c-date{font-size:16px;font-weight:700;white-space:nowrap}
+  .c-sub{font-size:11px;color:var(--ink-soft);text-align:right}
+  .c-sky{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .c-ico{font-size:26px;line-height:1}
+  .c-temp{font-size:16px;font-weight:700;line-height:1.35}
+  .c-desc{font-size:12px;color:var(--ink-soft);line-height:1.45}
+  .rows{font-size:12px;color:var(--ink-soft);display:grid;gap:5px}
+  .rows>div{display:flex;justify-content:space-between;gap:8px}
+  .rows b{color:var(--ink);font-weight:700;text-align:right}
+  .tide{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+    font-size:12px;color:var(--ink-soft);display:grid;gap:5px}
+  .tide b{color:var(--ink);font-weight:700;text-align:right}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .bd{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+  .bd.good{background:#e4f4ec;color:#1c6b45}
+  .bd.caution{background:#fdf1dc;color:#8a6119}
+  .bd.bad{background:#fdeee9;color:#a93518}
+  .bd.unknown{background:#eef1f2;color:#5d7078}
+  .bd.src{background:#eff5f4;color:var(--sea-deep)}
+  .bd.est{background:#f3ecdc;color:#8a6119}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;box-shadow:var(--shadow);margin-top:18px;font-size:13px}
+  .panel h2{margin:0 0 10px;font-size:16px;padding-left:11px;border-left:4px solid var(--sea);line-height:1.3}
+  .panel p{margin:6px 0;color:var(--ink-soft)}
+  .panel .adv{display:grid;gap:7px;margin-top:4px}
+  .panel .adv div{color:var(--ink-soft)}
+  .panel .adv b{color:var(--ink)}
+  .err{background:#fdeee9;border:1px solid #f3c5b6;border-radius:10px;padding:10px 13px;
+    font-size:12px;color:#8f3a22;margin-top:10px}
+  .note{background:var(--sand);border:1px solid var(--sand-deep);border-radius:12px;
+    padding:12px 16px;font-size:12px;color:#6b5328;margin-top:12px}
+  footer{margin-top:26px;font-size:12px;color:#8a9ea6;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:580px){.wrap{padding:16px 12px 40px}.grid{grid-template-columns:1fr}header{padding:20px}}
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff}.wrap{max-width:none;padding:0}
+    header,.c,.panel{box-shadow:none;break-inside:avoid}
+    .nav,.btn{display:none}
+  }
+</style>
+
+<style id="sanya-theme">
+  /* —— 三亚海岛配色：碧海 / 沙滩 / 珊瑚 / 椰绿 / 阳光黄 —— */
+  :root{
+    --ink:#12414d;--ink-soft:#4f7480;
+    --sea:#0fa3b8;--sea-deep:#0a7488;
+    --aqua:#3fd0d8;--sky:#e9f9fc;
+    --sand:#fff4dc;--sand-deep:#f6d79a;
+    --coral:#ff6f59;--sun:#ffc940;--palm:#2fae7b;--pink:#ff9cc0;--lilac:#b79cf0;
+    --bg:#f4fbfc;--card:#ffffff;--line:#d7edf0;
+    --shadow:0 10px 30px rgba(10,116,136,.13);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(circle at 8% 6%, rgba(255,201,64,.26) 0 110px, transparent 112px),
+      radial-gradient(circle at 92% 12%, rgba(63,208,216,.22) 0 150px, transparent 152px),
+      radial-gradient(circle at 86% 78%, rgba(255,156,192,.16) 0 170px, transparent 172px),
+      radial-gradient(circle at 10% 82%, rgba(47,174,123,.14) 0 150px, transparent 152px),
+      linear-gradient(180deg,#e9f9fc 0%,#f5fcfd 42%,#fff8e9 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+  }
+  /* 细小的波点底纹，像沙滩上的小贝壳 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(15,163,184,.10) 1.5px, transparent 1.7px);
+    background-size:26px 26px;opacity:.55;
+  }
+  .wrap{position:relative;z-index:1}
+
+  /* —— 顶部大标题区：碧海渐变 + 太阳 + 浪花 + 小螃蟹 —— */
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#0a8ea6 0%,#17b3c6 48%,#62dcc6 100%);
+    border-radius:28px;padding:34px 36px 50px;
+    box-shadow:0 14px 36px rgba(10,116,136,.24);
+  }
+  header::before{
+    content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff6c2 0%,#ffd45e 52%,rgba(255,196,46,0) 72%);
+  }
+  header::after{
+    content:"";position:absolute;right:-60px;bottom:-90px;width:260px;height:260px;
+    border-radius:50%;background:rgba(255,255,255,.10);
+  }
+  header h1,header .sub,header .eyebrow,header .pillrow,header .nav{position:relative;z-index:2}
+  header h1{font-weight:800;letter-spacing:.5px;text-shadow:0 2px 10px rgba(6,70,84,.25)}
+  header .pill,header .nav a{
+    background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);
+    font-weight:700;border-radius:999px;
+  }
+  header .nav a:hover{background:rgba(255,255,255,.36)}
+  .hwave{position:absolute;left:0;bottom:0;width:100%;height:30px;z-index:1;
+    color:rgba(255,255,255,.30);display:block}
+  .hbub{position:absolute;border-radius:50%;background:rgba(255,255,255,.24);z-index:1}
+  .hcrab{position:absolute;right:30px;bottom:24px;width:78px;height:auto;z-index:2;
+    filter:drop-shadow(0 4px 6px rgba(6,70,84,.25))}
+
+  /* —— 卡片：更圆、更软，带一条糖果色顶边 —— */
+  .c,.day,.box,.check,.panel,.planpanel,.tablewrap,.up,.empty,.switchbar,.quick a{
+    border-radius:20px;border-color:var(--line);box-shadow:var(--shadow);
+  }
+  .c{position:relative;overflow:hidden;padding-top:19px}
+  .c::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:6px;
+    background:linear-gradient(90deg,var(--aqua),var(--sun),var(--coral));
+  }
+  .day{position:relative;overflow:hidden}
+  .day::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,var(--aqua),var(--palm));
+  }
+  .day h3{padding-left:6px}
+
+  /* —— 小标题：胶囊底色，像泳圈 —— */
+  h2,.panel h2,.up h2{
+    border-left:none;padding:8px 18px;border-radius:16px;font-weight:800;
+    background:linear-gradient(90deg,#e2f7fa,#fff4dc);display:inline-block;
+  }
+
+  /* —— 按钮与方案切换：圆润、弹跳 —— */
+  .btn,.tabs label{border-radius:999px;font-weight:700;border-width:2px;
+    transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover,.tabs label:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(135deg,#0fa3b8,#3fd0d8);border-color:transparent;
+    box-shadow:0 6px 16px rgba(15,163,184,.35)}
+  #p-main:checked ~ .wrap label[for=p-main],
+  #p-a:checked ~ .wrap label[for=p-a],
+  #p-b:checked ~ .wrap label[for=p-b],
+  #p-c:checked ~ .wrap label[for=p-c]{
+    background:linear-gradient(135deg,#0fa3b8,#3fd0d8);border-color:transparent;color:#fff;
+    box-shadow:0 6px 16px rgba(15,163,184,.35);
+  }
+  .switchbar{border-width:2px}
+
+  /* —— 表格 —— */
+  thead th{background:linear-gradient(90deg,#e2f7fa,#f0fbfd);color:#0a7488}
+  tbody tr:hover{background:#f6fdfe}
+
+  /* —— 标签：糖果色 —— */
+  .bd,.tag{border-radius:999px;padding:3px 11px}
+  .bd.good{background:#dff7ea;color:#12855a}
+  .bd.caution,.bd.est,.tag.est{background:#fff1cf;color:#9a6a10}
+  .bd.bad,.tag.key{background:#ffe6e0;color:#c2401f}
+  .bd.unknown{background:#eef4f6;color:#5d7078}
+  .bd.src,.tag{background:#e2f7fa;color:#0a7488}
+
+  /* —— 提示条 —— */
+  .note{background:#fff7e3;border-color:var(--sand-deep);color:#7a5a1c;border-radius:16px}
+  .warn,.err{background:#fff0ec;border-color:#ffc4b8;color:#a9371c;border-radius:16px}
+  .ok{background:#dff7ea;border-color:#b9e6cd;color:#12855a;border-radius:16px}
+
+  /* —— 主页两个入口：图标放进小圆盘，悬停时轻轻歪一下 —— */
+  .quick a{border-width:2px;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .quick a:hover{transform:translateY(-3px) rotate(-.4deg);
+    box-shadow:0 14px 30px rgba(10,116,136,.18);border-color:var(--aqua)}
+  .quick .ico{
+    width:48px;height:48px;border-radius:50%;flex:none;font-size:24px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#fff4dc,#ffe2a8);
+  }
+  .quick a:nth-child(2) .ico{background:linear-gradient(135deg,#e2f7fa,#b9ecf2)}
+
+  /* —— 清单前缀换成小贝壳 —— */
+  .check div::before{content:"🐚 "}
+
+  /* —— 照片墙：圆角更大，悬停时轻微歪头 —— */
+  .ph{border-radius:18px;border-width:2px;transition:transform .18s,box-shadow .18s}
+  .ph:hover{transform:translateY(-4px) rotate(.6deg);box-shadow:0 14px 28px rgba(10,116,136,.2)}
+  .ph img{height:220px}
+
+  footer{border-top:2px dotted var(--line);color:#6d8f99}
+
+  @media(max-width:760px){
+    header{padding:24px 20px 44px;border-radius:22px}
+    .hcrab{width:56px;right:14px;bottom:18px}
+  }
+  @media print{
+    body{background:#fff}
+    body::before,.hwave,.hbub,.hcrab{display:none}
+    header{background:#0a8ea6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>三亚实时天气 · 潮汐 · 风浪</h1>
+  <p class="sub">三亚港 · 2026.12.26 – 12.31 · 每次打开自动拉取最新预报</p>
+  <div class="nav">
+    <a href="index.html">← 回到行程主页</a>
+    <a href="album.html">📷 照片直播</a>
+  </div>
+<div class="hdeco" aria-hidden="true">
+  <span class="hbub" style="left:6%;top:22%;width:16px;height:16px"></span>
+  <span class="hbub" style="left:11%;top:58%;width:9px;height:9px"></span>
+  <span class="hbub" style="left:34%;top:14%;width:11px;height:11px"></span>
+  <span class="hbub" style="left:62%;top:70%;width:13px;height:13px"></span>
+  <svg class="hwave" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path fill="currentColor" d="M0,28 C150,58 300,0 450,28 C600,58 750,0 900,28 C1050,58 1150,18 1200,28 L1200,60 L0,60 Z"/>
+  </svg>
+  <svg class="hcrab" viewBox="0 0 100 84">
+    <g fill="none" stroke="#ff6f59" stroke-width="6" stroke-linecap="round">
+      <path d="M16 58 q-10 6 -4 14"/><path d="M24 64 q-9 8 -2 16"/><path d="M84 58 q10 6 4 14"/><path d="M76 64 q9 8 2 16"/>
+    </g>
+    <g fill="#ff6f59">
+      <ellipse cx="50" cy="48" rx="30" ry="22"/>
+      <circle cx="22" cy="24" r="11"/><circle cx="78" cy="24" r="11"/>
+      <path d="M13 18 l9 -10 l9 10 z"/><path d="M69 18 l9 -10 l9 10 z"/>
+    </g>
+    <circle cx="40" cy="42" r="6" fill="#fff"/><circle cx="60" cy="42" r="6" fill="#fff"/>
+    <circle cx="41" cy="43" r="2.8" fill="#12414d"/><circle cx="61" cy="43" r="2.8" fill="#12414d"/>
+    <path d="M41 57 q9 7 18 0" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <circle cx="30" cy="53" r="3.5" fill="#ff9cc0"/><circle cx="70" cy="53" r="3.5" fill="#ff9cc0"/>
+  </svg>
+</div>
+</header>
+
+<div class="bar">
+  <span class="st" id="st">正在获取实时数据…</span>
+  <button class="btn" id="refresh" type="button">刷新</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<div id="notes"></div>
+
+<div class="panel">
+  <h2>逐日出海与赶海建议</h2>
+  <div class="adv" id="adv"></div>
+  <div class="note">
+    <b>怎么读这两项</b>：出海看浪高和风力——浪 ≤1.0 m 且 ≤4 级风算适宜，≤1.5 m 且 ≤5 级风要跟船家确认，再高就不建议上船。
+    赶海看干潮潮高和时刻——潮高越低礁石滩露得越多；带 2 岁半孩子，实际可用窗口取干潮前 2 小时且不早于 07:00。
+    潮汐为天文潮位，不含气象增减水；风浪大时实际潮位会比预报高。
+  </div>
+</div>
+
+<footer>
+  天气与海洋模式：Open-Meteo（天气约提前 16 天、浪高约提前 9 天）。<br>
+  潮汐：国家海洋信息中心三亚港潮历，经 eisk.cn 转载，预报窗口 14 天；窗口外的日期用谐波模型推算并标注「推算」——与源站重叠日对比，干潮时刻差约 5 分钟、潮高一致。<br>
+  赶海生态红线：2026 年新版《三亚市海洋生态保护条例》禁止带走活体珊瑚、海星、海胆，只能拍照观察后放归。<br>
+  休闲垂钓：《海南自由贸易港休闲渔业促进规定》2026/12/1 施行，须在划定水域时段使用合规钓具，务必订有资质的正规船。
+</footer>
+
+</div>
+
+<script type="application/json" id="wx-snapshot">{"location":{"name":"三亚港","lat":18.2528,"lon":109.512,"timezone":"Asia/Shanghai"},"range":{"start":"2026-12-26","end":"2026-12-31"},"updatedAt":"2026-12-14T09:45:02.372Z","cacheTtlSeconds":1800,"days":[{"date":"2026-12-26","weekday":"周六","weather":{"text":"小毛毛雨","icon":"🌦️","tempMax":27.7,"tempMin":22,"precipProb":3,"precipSum":0.6,"source":"open-meteo"},"wind":{"kmh":16,"gustKmh":38.5,"level":3,"dirDeg":64,"dirText":"东北风","source":"open-meteo"},"sea":{"waveMax":1.2,"waveDir":null,"wavePeriod":null,"swellMax":null,"windWaveMax":null,"waveClass":"轻浪","source":"eisk"},"tide":{"tides":[{"time":"08:05","kind":"low","height":0.1},{"time":"23:59","kind":"high","height":2}],"type":"中潮","status":"活汛","lunar":"十八","ganhaiScore":96,"kindInferred":false,"source":"official","lows":[{"time":"08:05","kind":"low","height":0.1}],"highs":[{"time":"23:59","kind":"high","height":2}],"lowest":{"time":"08:05","kind":"low","height":0.1}},"advice":{"chuhai":{"level":"caution","label":"谨慎出海","text":"浪 1.2 m、3 级风，颠簸会明显，订船前跟船家确认是否照常开航。"},"ganhai":{"level":"good","label":"滩露大","text":"源站赶海评分 96 分。建议 07:00–08:05 去（干潮 08:05，潮高 0.1 m）。","window":{"start":"07:00","end":"08:05"}}}},{"date":"2026-12-27","weekday":"周日","weather":{"text":"多云","icon":"⛅","tempMax":28.2,"tempMin":22,"precipProb":2,"precipSum":0,"source":"open-meteo"},"wind":{"kmh":16.7,"gustKmh":42.1,"level":3,"dirDeg":65,"dirText":"东北风","source":"open-meteo"},"sea":{"waveMax":2.1,"waveDir":null,"wavePeriod":null,"swellMax":null,"windWaveMax":null,"waveClass":"中浪","source":"eisk"},"tide":{"tides":[{"time":"08:50","kind":"low","height":0.2,"inferred":true}],"type":"中潮","status":"活汛","lunar":"十九","ganhaiScore":null,"kindInferred":true,"source":"official","lows":[{"time":"08:50","kind":"low","height":0.2,"inferred":true}],"highs":[],"lowest":{"time":"08:50","kind":"low","height":0.2,"inferred":true}},"advice":{"chuhai":{"level":"bad","label":"不建议出海","text":"浪 2.1 m、3 级风，浪大易晕船，建议改岸钓或换到室内项目。"},"ganhai":{"level":"good","label":"滩露大","text":"建议 07:00–08:50 去（干潮 08:50，潮高 0.2 m）。","window":{"start":"07:00","end":"08:50"}}}},{"date":"2026-12-28","weekday":"周一","weather":{"text":"晴","icon":"☀️","tempMax":28.7,"tempMin":21.3,"precipProb":13,"precipSum":0,"source":"open-meteo"},"wind":{"kmh":14.2,"gustKmh":37.4,"level":3,"dirDeg":70,"dirText":"东风","source":"open-meteo"},"sea":{"waveMax":2.1,"waveDir":null,"wavePeriod":null,"swellMax":null,"windWaveMax":null,"waveClass":"中浪","source":"eisk"},"tide":{"tides":[{"time":"01:00","kind":"high","height":1.9},{"time":"09:32","kind":"low","height":0.3}],"type":"中潮","status":"活汛","lunar":"二十","ganhaiScore":83,"kindInferred":false,"source":"official","lows":[{"time":"09:32","kind":"low","height":0.3}],"highs":[{"time":"01:00","kind":"high","height":1.9}],"lowest":{"time":"09:32","kind":"low","height":0.3}},"advice":{"chuhai":{"level":"bad","label":"不建议出海","text":"浪 2.1 m、3 级风，浪大易晕船，建议改岸钓或换到室内项目。"},"ganhai":{"level":"good","label":"滩露大","text":"源站赶海评分 83 分。建议 07:32–09:32 去（干潮 09:32，潮高 0.3 m）。","window":{"start":"07:32","end":"09:32"}}}},{"date":"2026-12-29","weekday":"周二","weather":{"text":"阴","icon":"☁️","tempMax":26.7,"tempMin":21.2,"precipProb":19,"precipSum":0,"source":"open-meteo"},"wind":{"kmh":26.4,"gustKmh":34.9,"level":4,"dirDeg":58,"dirText":"东北风","source":"open-meteo"},"sea":{"waveMax":null,"waveDir":null,"wavePeriod":null,"swellMax":null,"windWaveMax":null,"waveClass":null,"source":"none"},"tide":{"tides":[{"time":"01:11","kind":"high","height":1.7},{"time":"10:06","kind":"low","height":0.4}],"type":null,"status":null,"lunar":null,"ganhaiScore":null,"kindInferred":false,"source":"estimate","lows":[{"time":"10:06","kind":"low","height":0.4}],"highs":[{"time":"01:11","kind":"high","height":1.7}],"lowest":{"time":"10:06","kind":"low","height":0.4}},"advice":{"chuhai":{"level":"unknown","label":"数据不全","text":"目前只知4 级风，浪高或风力预报还没出，无法判断能否出海，出发前请再查一次。"},"ganhai":{"level":"good","label":"滩露较好","text":"建议 08:06–10:06 去（干潮 10:06，潮高 0.4 m）。","window":{"start":"08:06","end":"10:06"}}}},{"date":"2026-12-30","weekday":"周三","weather":{"text":null,"icon":null,"tempMax":null,"tempMin":null,"precipProb":null,"precipSum":null,"source":"none"},"wind":{"kmh":null,"gustKmh":null,"level":null,"dirDeg":null,"dirText":null,"source":"none"},"sea":{"waveMax":null,"waveDir":null,"wavePeriod":null,"swellMax":null,"windWaveMax":null,"waveClass":null,"source":"none"},"tide":{"tides":[{"time":"02:01","kind":"high","height":1.5},{"time":"10:40","kind":"low","height":0.5}],"type":null,"status":null,"lunar":null,"ganhaiScore":null,"kindInferred":false,"source":"estimate","lows":[{"time":"10:40","kind":"low","height":0.5}],"highs":[{"time":"02:01","kind":"high","height":1.5}],"lowest":{"time":"10:40","kind":"low","height":0.5}},"advice":{"chuhai":{"level":"unknown","label":"数据不全","text":"浪高或风力预报还没出，无法判断能否出海，出发前请再查一次。"},"ganhai":{"level":"good","label":"滩露较好","text":"建议 08:40–10:40 去（干潮 10:40，潮高 0.5 m）。","window":{"start":"08:40","end":"10:40"}}}},{"date":"2026-12-31","weekday":"周四","weather":{"text":null,"icon":null,"tempMax":null,"tempMin":null,"precipProb":null,"precipSum":null,"source":"none"},"wind":{"kmh":null,"gustKmh":null,"level":null,"dirDeg":null,"dirText":null,"source":"none"},"sea":{"waveMax":null,"waveDir":null,"wavePeriod":null,"swellMax":null,"windWaveMax":null,"waveClass":null,"source":"none"},"tide":{"tides":[{"time":"03:00","kind":"high","height":1.3},{"time":"11:05","kind":"low","height":0.7},{"time":"18:31","kind":"high","height":1.2},{"time":"23:28","kind":"low","height":1}],"type":null,"status":null,"lunar":null,"ganhaiScore":null,"kindInferred":false,"source":"estimate","lows":[{"time":"11:05","kind":"low","height":0.7},{"time":"23:28","kind":"low","height":1}],"highs":[{"time":"03:00","kind":"high","height":1.3},{"time":"18:31","kind":"high","height":1.2}],"lowest":{"time":"11:05","kind":"low","height":0.7}},"advice":{"chuhai":{"level":"unknown","label":"数据不全","text":"浪高或风力预报还没出，无法判断能否出海，出发前请再查一次。"},"ganhai":{"level":"caution","label":"滩露一般","text":"建议 09:05–11:05 去（干潮 11:05，潮高 0.7 m）。","window":{"start":"09:05","end":"11:05"}}}}],"notes":["潮汐源只提供未来 14 天，2026-12-29、2026-12-30、2026-12-31 尚未发布官方潮汐，暂用谐波模型推算（与源站重叠日对比：干潮时刻差约 5 分钟、潮高一致）。官方数据一经发布会自动替换，出发前 3 天请复核。","2026-12-27 源站缺少「满潮/干潮」标签，时刻与潮高为官方值，类型按相邻极值交替规律补出。","2026-12-29、2026-12-30、2026-12-31 浪高预报尚未发布（海洋模式预报期较短，目前只覆盖到约 9 天后），出海判断暂不可用。","2026-12-30、2026-12-31 天气预报尚未覆盖到（天气模式约提前 16 天），临近会逐步补齐。"],"sources":{"weather":{"name":"Open-Meteo Forecast API","url":"https://open-meteo.com/","horizon":"16 天"},"sea":{"name":"Open-Meteo Marine API","url":"https://open-meteo.com/en/docs/marine-weather-api","horizon":"约 9 天"},"tide":{"name":"eisk.cn 三亚港潮历（潮汐数据来自国家海洋信息中心）","url":"https://www.eisk.cn/Calendar/1001.html","horizon":"14 天","fallback":"谐波拟合推算（tools/fit-tide.mjs）"}}}</script>
+<script>
+(function () {
+  'use strict';
+
+  // 线上接口地址。部署后把 __PROD_API__ 替换成实际的 workers.dev 地址，
+  // 这样本地双击打开这份 HTML 也能取到实时数据（file:// 下无法用相对路径）。
+  var PROD_API = '__PROD_API__';
+
+  var grid = document.getElementById('grid');
+  var notesEl = document.getElementById('notes');
+  var advEl = document.getElementById('adv');
+  var stEl = document.getElementById('st');
+  var btn = document.getElementById('refresh');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function row(label, value) {
+    var d = el('div');
+    d.appendChild(el('span', null, label));
+    d.appendChild(el('b', null, value));
+    return d;
+  }
+
+  function fmt(n, digits) {
+    return (typeof n === 'number' && isFinite(n)) ? n.toFixed(digits == null ? 1 : digits) : '—';
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function md(date) { return date.slice(5).replace('-', '/'); }
+
+  function card(day) {
+    var c = el('div', 'c');
+
+    var top = el('div', 'c-top');
+    top.appendChild(el('span', 'c-date', md(day.date) + ' ' + (day.weekday || '')));
+    var sub = [];
+    if (day.tide.lunar) sub.push('农历' + day.tide.lunar);
+    if (day.tide.type) sub.push(day.tide.type);
+    if (day.tide.status) sub.push(day.tide.status);
+    top.appendChild(el('span', 'c-sub', sub.join(' · ')));
+    c.appendChild(top);
+
+    var sky = el('div', 'c-sky');
+    sky.appendChild(el('span', 'c-ico', day.weather.icon || '🌡️'));
+    var skyText = el('div');
+    var temp = '—';
+    if (day.weather.tempMax != null && day.weather.tempMin != null) {
+      temp = fmt(day.weather.tempMin) + ' – ' + fmt(day.weather.tempMax) + '°C';
+    } else if (day.weather.tempMax != null) {
+      temp = fmt(day.weather.tempMax) + '°C';
+    }
+    skyText.appendChild(el('div', 'c-temp', temp));
+    var desc = [];
+    if (day.weather.text) desc.push(day.weather.text);
+    if (day.weather.precipProb != null) desc.push('降水 ' + Math.round(day.weather.precipProb) + '%');
+    skyText.appendChild(el('div', 'c-desc', desc.join(' · ') || '暂无预报'));
+    sky.appendChild(skyText);
+    c.appendChild(sky);
+
+    var rows = el('div', 'rows');
+    var wind = '—';
+    if (day.wind.level != null || day.wind.kmh != null) {
+      var w = [];
+      if (day.wind.level != null) w.push(day.wind.level + ' 级');
+      if (day.wind.dirText) w.push(day.wind.dirText);
+      if (day.wind.kmh != null) w.push(Math.round(day.wind.kmh) + ' km/h');
+      wind = w.join(' ');
+    }
+    rows.appendChild(row('风', wind));
+
+    var wave = '—';
+    if (day.sea.waveMax != null) {
+      wave = fmt(day.sea.waveMax) + ' m';
+      if (day.sea.wavePeriod != null) wave += ' · 周期 ' + fmt(day.sea.wavePeriod) + ' s';
+      else if (day.sea.waveClass) wave += ' · ' + day.sea.waveClass;
+    }
+    rows.appendChild(row('浪', wave));
+    c.appendChild(rows);
+
+    var tide = el('div', 'tide');
+    if (day.tide.tides && day.tide.tides.length) {
+      day.tide.tides.forEach(function (t) {
+        tide.appendChild(row(t.kind === 'low' ? '干潮' : '满潮', t.time + ' · ' + fmt(t.height) + ' m'));
+      });
+    } else {
+      tide.appendChild(row('潮汐', '暂无数据'));
+    }
+    var win = day.advice && day.advice.ganhai && day.advice.ganhai.window;
+    if (win) tide.appendChild(row('赶海窗口', win.start + ' – ' + win.end));
+    c.appendChild(tide);
+
+    var badges = el('div', 'badges');
+    badges.appendChild(el('span', 'bd ' + day.advice.chuhai.level, '出海：' + day.advice.chuhai.label));
+    badges.appendChild(el('span', 'bd ' + day.advice.ganhai.level, '赶海：' + day.advice.ganhai.label));
+    if (day.tide.source === 'official') badges.appendChild(el('span', 'bd src', day.tide.kindInferred ? '潮汐·官方（类型推断）' : '潮汐·官方'));
+    else if (day.tide.source === 'estimate') badges.appendChild(el('span', 'bd est', '潮汐·推算'));
+    else badges.appendChild(el('span', 'bd unknown', '潮汐·暂无'));
+    c.appendChild(badges);
+
+    return c;
+  }
+
+  function render(data, offline) {
+    grid.textContent = '';
+    (data.days || []).forEach(function (d) { grid.appendChild(card(d)); });
+
+    notesEl.textContent = '';
+    if (offline) {
+      notesEl.appendChild(el('div', 'err',
+        '⚠️ 当前显示的是离线快照（生成于 ' + fmtTime(data.updatedAt) + '），不是实时数据。'));
+    }
+    (data.notes || []).forEach(function (n) { notesEl.appendChild(el('div', 'err', n)); });
+
+    advEl.textContent = '';
+    (data.days || []).forEach(function (d) {
+      if (!d.advice) return;
+      var line = el('div');
+      line.appendChild(el('b', null, md(d.date) + ' ' + (d.weekday || '') + '　'));
+      line.appendChild(document.createTextNode(
+        '出海：' + d.advice.chuhai.text + '　赶海：' + d.advice.ganhai.text));
+      advEl.appendChild(line);
+    });
+  }
+
+  function readSnapshot() {
+    try {
+      var v = JSON.parse(document.getElementById('wx-snapshot').textContent);
+      return v && v.days ? v : null;
+    } catch (e) { return null; }
+  }
+
+  function fallback(reason) {
+    var snap = readSnapshot();
+    if (snap) {
+      render(snap, true);
+      notesEl.insertBefore(el('div', 'err', '实时数据获取失败：' + reason + '。已回退到离线快照。'), notesEl.firstChild);
+      stEl.textContent = '实时数据不可用';
+    } else {
+      grid.textContent = '';
+      notesEl.textContent = '';
+      notesEl.appendChild(el('div', 'err', '实时数据获取失败：' + reason));
+      stEl.textContent = '获取失败';
+    }
+  }
+
+  function apiUrl(force) {
+    var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+    var base = isHttp ? '' : PROD_API;
+    if (!isHttp && (!base || base.indexOf('__') === 0)) return null;
+    return base + '/api/conditions' + (force ? '?refresh=1' : '');
+  }
+
+  function load(force) {
+    var url = apiUrl(force);
+    if (!url) { fallback('本地文件未配置线上接口地址'); return; }
+    btn.disabled = true;
+    stEl.textContent = '正在获取实时数据…';
+    fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.days) throw new Error('返回格式异常');
+        render(data, false);
+        stEl.textContent = '更新于 ' + fmtTime(data.updatedAt) + '（数据每 30 分钟刷新一次）';
+      })
+      .catch(function (e) { fallback(e && e.message ? e.message : String(e)); })
+      .then(function () { btn.disabled = false; });
+  }
+
+  btn.addEventListener('click', function () { load(true); });
+  load(false);
+})();
+</script>
+</body>
+</html>
